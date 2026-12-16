@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { travelGuides } from "@/data/guides";
 import { verifiedPlaces } from "@/data/verified";
@@ -15,25 +14,13 @@ export function TravelGuides() {
 
   return (
     <section id="guides" className="scroll-mt-[calc(var(--header-h)+16px)]" aria-labelledby="guides-heading">
-      <div className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-end">
-        <div>
+      <div>
           <h2 id="guides-heading" className="font-display text-[clamp(1.75rem,3.6vw,2.5rem)] font-bold leading-tight text-ink">
             여행 가이드
           </h2>
           <p className="mt-3 max-w-measure text-[16px] leading-[1.75] text-ink-2">
             좋은 온천 여행은 빈틈없는 일정이 아닙니다. 회복할 여백이 있는 일정을 만드는 방법을 정리했습니다.
           </p>
-        </div>
-        {/* 이미 webp로 최적화된 단일 정적 이미지라 Next 이미지 최적화를 거칠 이유가 없다.
-            Vercel 무료 플랜의 이미지 최적화 쿼터도 쓰지 않는다 (이 프로젝트의 무료 유지 원칙). */}
-        <Image
-          src="/onsen-guide-hero.webp"
-          alt="해 질 녘 산자락의 노천 온천. 김이 오르는 탕 옆 나무 데크에 수건이 놓여 있다"
-          width={1920}
-          height={1080}
-          className="aspect-[16/7] w-full rounded object-cover object-[50%_75%]"
-          unoptimized
-        />
       </div>
 
       <ul className="mt-8 border-t border-ink">

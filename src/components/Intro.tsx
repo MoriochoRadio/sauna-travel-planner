@@ -35,7 +35,7 @@ function SampleTicket() {
                   <span className="text-[16px] font-bold text-ink">{s.title}</span>
                   <StopKindTag kind={kind} place={place} />
                 </span>
-                <span className="mt-0.5 block truncate text-[13px] text-ink-2">{s.reason}</span>
+                <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-ink-2">{s.reason}</span>
               </span>
             </li>
           );
@@ -82,7 +82,7 @@ export function Intro() {
           <ul className="mt-6 flex flex-col gap-2 text-[15px] font-semibold text-ink sm:flex-row sm:flex-wrap sm:gap-x-5">
             {RULES.map((r) => (
               <li key={r} className="flex items-center gap-2">
-                <CheckIcon className="h-4 w-4 text-heat" />
+                <CheckIcon className="h-4 w-4 text-issue" />
                 {r}
               </li>
             ))}
@@ -100,7 +100,7 @@ export function Intro() {
             </a>
           </div>
           <p className="mt-8 text-[13px] text-ink-2">
-            <span className="whitespace-nowrap">전국 18개 지역</span> ·{" "}
+            <span className="whitespace-nowrap">17개 시도·경주</span> ·{" "}
             <span className="whitespace-nowrap">시군구 230곳</span> ·{" "}
             <span className="whitespace-nowrap">공식 출처를 확인한 장소 6곳</span>
           </p>

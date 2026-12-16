@@ -44,16 +44,6 @@ export function CourseView({
     <section aria-labelledby="course-title" className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
-          <p className="mb-1.5">
-            {course.curated ? (
-              <span className="tag-sight">
-                <CheckIcon className="h-3.5 w-3.5" />
-                손수 짠 코스
-              </span>
-            ) : (
-              <span className="tag border border-rule bg-stock text-ink-2">조건에 맞춰 구성한 코스</span>
-            )}
-          </p>
           <h3
             id="course-title"
             className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-bold leading-tight tracking-[-0.01em] text-ink"
@@ -70,9 +60,14 @@ export function CourseView({
       <div className="max-w-measure space-y-1.5">
         <p className="text-[16px] leading-[1.75] text-ink">{course.summary}</p>
         <p className="text-[13px] text-ink-2">
-          {course.curated
-            ? "검증한 장소로 직접 짠 추천 코스입니다."
-            : "입력한 지역·기간·취향에 맞춰 자동 구성한 코스입니다."}{" "}
+          {course.curated ? (
+            <span className="mr-1 inline-flex items-center gap-1 font-bold text-sight">
+              <CheckIcon className="h-3.5 w-3.5" />
+              검증한 장소로 직접 짠 추천 코스입니다.
+            </span>
+          ) : (
+            "입력한 지역·기간·취향에 맞춰 자동 구성한 코스입니다. "
+          )}
           시각은 권장 순서이며 이동 시간은 따로 계산하지 않았어요.
         </p>
       </div>
@@ -242,17 +237,26 @@ export function CourseView({
                 );
               })}
             </ol>
+
+            {/* 표 끝의 절취선 꼬리표 — 일차와 곳 수, 마지막 날에는 코스 전체 예상 비용 */}
+            <div className="perf flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5 sm:px-5">
+              <span className="tnum font-num text-[17px] font-bold text-ink-2">
+                {d.day}일차 · {d.stops.length}곳
+              </span>
+              {di === course.days.length - 1 && (
+                <span className="flex items-baseline gap-2">
+                  <span className="text-[14px] font-bold text-ink-2">예상 비용</span>
+                  <span className="tnum font-num text-[28px] font-bold leading-none text-ink">
+                    약 {course.estCostKrw.toLocaleString()}
+                    <span className="ml-0.5 font-sans text-[15px]">원</span>
+                  </span>
+                </span>
+              )}
+            </div>
           </article>
         ))}
       </div>
 
-      <div className="ticket flex items-center justify-between gap-4 px-4 py-4 sm:px-5">
-        <span className="text-[14px] font-bold text-ink-2">예상 비용</span>
-        <span className="tnum font-num text-[30px] font-bold leading-none text-ink">
-          약 {course.estCostKrw.toLocaleString()}
-          <span className="ml-0.5 font-sans text-[16px]">원</span>
-        </span>
-      </div>
     </section>
   );
 }

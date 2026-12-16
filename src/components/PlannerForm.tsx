@@ -218,7 +218,7 @@ export function PlannerForm({ initialInput, autoSubmit }: { initialInput?: Plann
   };
 
   const summaryRows: { label: string; value: string }[] = [
-    { label: "지역", value: `${REGION_LABELS[region]}${sigunguLabel ? ` · ${sigunguLabel}` : ""}` },
+    { label: "지역", value: `${REGION_LABELS[region]}${sigunguLabel ? ` ${sigunguLabel.replace(/^\S+\s/, "")}` : ""}` },
     { label: "중심 사우나", value: anchorSauna ? anchorSauna.name : "고르지 않음 (자동 추천)" },
     { label: "여행 모드", value: onsenFocus ? "온천 중심" : "사우나·온천 혼합" },
     { label: "기간", value: `${days}일` },

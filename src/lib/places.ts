@@ -1,0 +1,63 @@
+import type { Place } from "@/data/schema";
+
+/**
+ * 코스 한 줄(stop)이 어떤 종류의 시간인지.
+ * 색과 아이콘은 이 종류만 뜻한다(탕=열탕 주홍, 식사=황토, 볼거리=초록, 숙소=청색).
+ */
+export type StopKind = "bath" | "meal" | "sight" | "stay";
+
+const BATH_TYPES: Place["type"][] = ["sauna", "jjimjilbang", "spa"];
+
+export function stopKind(place: Pick<Place, "type"> | undefined, title = "", reason = ""): StopKind {
+  if (place) {
+    if (BATH_TYPES.includes(place.type)) return "bath";
+    if (place.type === "restaurant") return "meal";
+    if (place.type === "lodging") return "stay";
+    return "sight";
+  }
+  // 장소 데이터 없이 이름만 있는 줄(손수 짠 코스의 "골목 점심", 규칙 기반의 "자유 식사" 등)
+  const text = `${title} ${reason}`;
+  if (/식사|점심|저녁|아침|맛집|한 끼/.test(text)) return "meal";
+  if (/숙소|호텔|리조트|펜션/.test(text)) return "stay";
+  if (/온천|사우나|찜질|스파|입욕/.test(title)) return "bath";
+  return "sight";
+}
+
+const PLACE_TYPE_LABEL: Record<Place["type"], string> = {
+  sauna: "사우나",
+  jjimjilbang: "찜질방",
+  spa: "온천·스파",
+  restaurant: "식사",
+  attraction: "볼거리",
+  lodging: "숙소",
+};
+
+export function kindLabel(kind: StopKind, place?: Pick<Place, "type">): string {
+  if (place) return PLACE_TYPE_LABEL[place.type];
+  return { bath: "온천·사우나", meal: "식사", sight: "볼거리", stay: "숙소" }[kind];
+}
+
+export function placeTypeLabel(type: Place["type"]): string {
+  return PLACE_TYPE_LABEL[type] ?? type;
+}
+
+type Locatable = Pick<Place, "name" | "city" | "lat" | "lng">;
+
+export function kakaoMapUrl(p: Locatable): string {
+  if (typeof p.lat === "number" && typeof p.lng === "number") {
+    return `https://map.kakao.com/?lat=${p.lat}&lng=${p.lng}&urlLevel=3`;
+  }
+  return `https://map.kakao.com/?q=${encodeURIComponent(p.name + " " + p.city)}`;
+}
+
+export function naverMapUrl(p: Locatable): string {
+  if (typeof p.lat === "number" && typeof p.lng === "number") {
+    return `https://map.naver.com/v5/search/${p.lat},${p.lng}`;
+  }
+  return `https://map.naver.com/v5/search/${encodeURIComponent(p.name + " " + p.city)}`;
+}
+
+/** 장소 데이터가 없는 줄은 이름으로 검색한다 */
+export function kakaoSearchUrl(q: string): string {
+  return `https://map.kakao.com/?q=${encodeURIComponent(q)}`;
+}

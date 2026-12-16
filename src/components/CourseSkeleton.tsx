@@ -1,27 +1,25 @@
+/** 코스를 받는 동안 — 표가 인쇄되는 중인 모양 */
 export function CourseSkeleton() {
   return (
-    <section className="card mt-6 animate-pulse p-5" aria-busy="true" aria-label="코스 생성 중">
-      <div className="mb-3 h-6 w-1/3 rounded-pill bg-cream-2" />
-      <div className="mb-5 h-3 w-2/3 rounded-pill bg-cream-2" />
-      <div className="space-y-4">
-        {[0, 1].map((d) => (
-          <div key={d}>
-            <div className="mb-3 h-4 w-1/4 rounded-pill bg-cream-2" />
-            <div className="space-y-3 pl-4">
-              {[0, 1, 2].map((s) => (
-                <div key={s} className="flex gap-2">
-                  <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-pill bg-clay/30" />
-                  <div className="flex-1">
-                    <div className="mb-1 h-3 w-1/2 rounded-pill bg-cream-2" />
-                    <div className="h-2.5 w-3/4 rounded-pill bg-clay-soft" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
+    <section className="ticket overflow-hidden" aria-busy="true" aria-label="코스 생성 중">
+      <div className="flex items-center gap-3 bg-issue/85 px-5 py-3.5">
+        <span className="h-6 w-14 rounded bg-white/30" />
+        <span className="h-4 w-40 rounded bg-white/25" />
       </div>
-      <div className="mt-5 h-3 w-1/4 rounded-pill bg-cream-2" />
+      <p className="px-5 pt-4 text-[14px] font-semibold text-ink-2" role="status">
+        코스를 짜고 있어요…
+      </p>
+      <ul className="divide-y divide-rule">
+        {[0, 1, 2, 3].map((s) => (
+          <li key={s} className="grid grid-cols-[52px_minmax(0,1fr)] gap-3 px-5 py-4 sm:grid-cols-[68px_minmax(0,1fr)]">
+            <span className="skeleton-line h-5 w-12 rounded" />
+            <span className="space-y-2">
+              <span className="skeleton-line block h-4 w-1/2 rounded" />
+              <span className="skeleton-line block h-3 w-3/4 rounded" />
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -4,26 +4,17 @@ import type { Course } from "./types";
 import { getRegion } from "@/data/seed";
 import { REGION_LABELS } from "@/data/schema";
 import type { Place } from "@/data/schema";
+import { kakaoMapUrl, kakaoSearchUrl, naverMapUrl, stopKind } from "@/lib/places";
+import { KindIcon, StopKindTag, KIND_TEXT } from "./StopKindTag";
+import { CheckIcon, DropIcon, ExternalIcon, PhoneIcon, PinIcon, RefreshIcon } from "./Icons";
 
-function kakaoMapUrl(p: Place): string {
-  if (typeof p.lat === "number" && typeof p.lng === "number") {
-    return `https://map.kakao.com/?lat=${p.lat}&lng=${p.lng}&urlLevel=3`;
-  }
-  return `https://map.kakao.com/?q=${encodeURIComponent(p.name + " " + p.city)}`;
-}
-function naverMapUrl(p: Place): string {
-  if (typeof p.lat === "number" && typeof p.lng === "number") {
-    return `https://map.naver.com/v5/search/${p.lat},${p.lng}`;
-  }
-  return `https://map.naver.com/v5/search/${encodeURIComponent(p.name + " " + p.city)}`;
-}
+const linkClass =
+  "font-semibold text-issue underline decoration-issue/40 underline-offset-[3px] hover:decoration-issue";
 
-function typeIcon(t: Place["type"]): string {
-  if (t === "lodging") return "🏨";
-  if (t === "spa") return "♨";
-  return "🧖";
-}
-
+/**
+ * 생성된 코스 — 하루가 표 한 장. 시각 열은 시간표처럼 고정 폭이고,
+ * 탕(사우나·온천) 줄은 열탕색으로 시각이 찍힌다.
+ */
 export function CourseView({
   course,
   onRetry,
@@ -44,275 +35,202 @@ export function CourseView({
   const regionData = getRegion(course.region as any);
   regionData?.places.forEach(addPlace);
 
-  const resolvePlace = (s: {
-    placeId?: string;
-    title: string;
-  }): Place | undefined =>
-    (s.placeId ? placeById.get(s.placeId) : undefined) ??
-    placeByName.get(s.title);
+  const resolvePlace = (s: { placeId?: string; title: string }): Place | undefined =>
+    (s.placeId ? placeById.get(s.placeId) : undefined) ?? placeByName.get(s.title);
 
-  const regionLabel =
-    REGION_LABELS[course.region as keyof typeof REGION_LABELS] ?? course.region;
+  const regionLabel = REGION_LABELS[course.region as keyof typeof REGION_LABELS] ?? course.region;
 
   return (
-    <section className="card glass p-5 md:p-6 mt-6 animate-fade-up">
-      {/* 헤더 밴드 */}
-      <div className="relative -mx-5 -mt-5 mb-5 overflow-hidden rounded-t-card bg-pine-gradient px-5 py-5 text-white md:-mx-6 md:-mt-6 md:px-6">
-        {/* 헤더 안쪽에서 번지는 파문 */}
-        <svg
-          aria-hidden
-          viewBox="0 0 240 240"
-          className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 opacity-30"
-        >
-          <circle
-            className="ripple-ring"
-            style={{ ["--ripple-opacity" as string]: 0.6 }}
-            cx="120"
-            cy="120"
-            r="46"
-            fill="none"
-            stroke="#E08A57"
-            strokeWidth="1.5"
-          />
-          <circle
-            className="ripple-ring"
-            style={{
-              ["--ripple-opacity" as string]: 0.4,
-              animationDelay: "1.6s",
-            }}
-            cx="120"
-            cy="120"
-            r="82"
-            fill="none"
-            stroke="#7FA893"
-            strokeWidth="1.25"
-          />
-          <circle
-            className="ripple-ring"
-            style={{
-              ["--ripple-opacity" as string]: 0.26,
-              animationDelay: "3.2s",
-            }}
-            cx="120"
-            cy="120"
-            r="116"
-            fill="none"
-            stroke="#E08A57"
-            strokeWidth="1"
-          />
-        </svg>
-        <div className="relative flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-eyebrow text-ember">
-              Your course
-            </p>
-            <h3 className="mt-1.5 font-serif text-xl font-bold tracking-[-0.03em] md:text-2xl">
-              {regionLabel} · {course.days.length}일 코스
-            </h3>
-          </div>
-          <button
-            className="shrink-0 rounded-pill border border-white/25 bg-white/15 px-3.5 py-2 text-sm font-bold transition hover:bg-white/25 disabled:opacity-60"
-            onClick={onRetry}
-            disabled={loading}
+    <section aria-labelledby="course-title" className="space-y-5">
+      <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0">
+          <p className="mb-1.5">
+            {course.curated ? (
+              <span className="tag-sight">
+                <CheckIcon className="h-3.5 w-3.5" />
+                손수 짠 코스
+              </span>
+            ) : (
+              <span className="tag border border-rule bg-stock text-ink-2">조건에 맞춰 구성한 코스</span>
+            )}
+          </p>
+          <h3
+            id="course-title"
+            className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-bold leading-tight tracking-[-0.01em] text-ink"
           >
-            ↻ 다시 만들기
-          </button>
+            {regionLabel} · {course.days.length}일 코스
+          </h3>
         </div>
+        <button type="button" className="btn-quiet" onClick={onRetry} disabled={loading}>
+          <RefreshIcon className="h-4 w-4" />
+          다시 만들기
+        </button>
+      </header>
+
+      <div className="max-w-measure space-y-1.5">
+        <p className="text-[16px] leading-[1.75] text-ink">{course.summary}</p>
+        <p className="text-[13px] text-ink-2">
+          {course.curated
+            ? "검증한 장소로 직접 짠 추천 코스입니다."
+            : "입력한 지역·기간·취향에 맞춰 자동 구성한 코스입니다."}{" "}
+          시각은 권장 순서이며 이동 시간은 따로 계산하지 않았어요.
+        </p>
       </div>
 
-      {course.curated ? (
-        <p className="text-xs text-onsen bg-onsen-soft border border-onsen/20 rounded-lg px-3 py-2 mb-3">
-          ✓ 검증한 장소로 직접 짠 추천 코스입니다.
-        </p>
-      ) : (
-        <p className="text-xs text-bark-soft bg-white/70 border border-onsen/10 rounded-lg px-3 py-2 mb-3">
-          입력한 지역·기간·취향에 맞춰 자동 구성한 코스입니다.
-        </p>
-      )}
-
-      <p className="mb-6 rounded-[14px] border border-line bg-cream/60 px-4 py-3 text-sm leading-[1.8] text-bark-soft">
-        💡 {course.summary}
-      </p>
-
-      <div className="space-y-6">
-        {course.days.map((d) => (
-          <div key={d.day}>
-            <h4 className="mb-3 flex items-center gap-2 font-bold text-bark">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-pill bg-pine text-sm font-extrabold text-white">
+      <div className="space-y-5">
+        {course.days.map((d, di) => (
+          <article
+            key={d.day}
+            className="ticket ticket-issue overflow-hidden"
+            style={{ animationDelay: `${di * 140}ms` }}
+            aria-labelledby={`day-${d.day}`}
+          >
+            <div className="on-issue flex items-baseline gap-3 bg-issue px-4 py-3 text-white sm:px-5">
+              <span className="tnum shrink-0 font-num text-[28px] font-bold leading-none">
                 {d.day}
+                <span className="ml-0.5 font-sans text-[14px] font-bold">일차</span>
               </span>
-              <span className="font-serif text-lg tracking-[-0.02em] text-pine">
+              <h4 id={`day-${d.day}`} className="min-w-0 font-display text-[19px] font-bold leading-snug">
                 {d.theme}
-              </span>
-            </h4>
+              </h4>
+            </div>
 
-            <ol className="relative ml-3 space-y-4 border-l-2 border-dashed border-clay/30">
+            <ol className="divide-y divide-rule">
               {d.stops.map((s, i) => {
                 const place = resolvePlace(s);
+                const kind = stopKind(place, s.title, s.reason);
                 return (
-                  <li key={i} className="relative pl-5">
-                    {/* 타임라인 노드 */}
-                    <span className="absolute -left-[9px] top-3 h-4 w-4 rounded-pill bg-onsen-gradient ring-4 ring-paper" />
-                    <div className="rounded-card border border-line/80 bg-paper p-3.5 transition-shadow hover:shadow-card-hover">
-                      <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="font-mono text-sm font-bold text-clay">
-                          {s.time}
-                        </span>
-                        <span className="text-lg mr-1">
-                          {place ? typeIcon(place.type) : "📍"}
-                        </span>
+                  <li
+                    key={i}
+                    className="grid grid-cols-[52px_minmax(0,1fr)] gap-x-3 px-4 py-4 sm:grid-cols-[68px_minmax(0,1fr)] sm:px-5"
+                  >
+                    <span
+                      className={`tnum pt-0.5 font-num text-[22px] font-bold leading-none sm:text-[26px] ${KIND_TEXT[kind]}`}
+                    >
+                      {s.time}
+                    </span>
+                    <div className="min-w-0 space-y-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <StopKindTag kind={kind} place={place} />
                         <a
-                          href={
-                            place
-                              ? kakaoMapUrl(place)
-                              : `https://map.kakao.com/?q=${encodeURIComponent(s.title)}`
-                          }
+                          href={place ? kakaoMapUrl(place) : kakaoSearchUrl(s.title)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[24px] items-center font-semibold text-bark underline decoration-onsen/40 hover:decoration-onsen"
+                          className="relative text-[17px] font-bold leading-snug text-ink after:absolute after:-inset-y-3 after:inset-x-0 after:content-[''] underline decoration-rule-strong underline-offset-[4px] hover:decoration-issue"
                         >
                           {s.title}
                         </a>
-                      </div>
-                      <div className="text-xs text-bark-soft mt-1 leading-relaxed">
-                        {s.reason}
+                        {typeof place?.rating === "number" && (
+                          <span
+                            className="tnum text-[13px] font-semibold text-ink-2"
+                            title="가격대·온천 보유·태그·정보 완성도로 계산한 자체 지표 (리뷰 평점이 아님)"
+                          >
+                            추천지수 {place.rating.toFixed(1)}
+                          </span>
+                        )}
                       </div>
 
-                      {place && (
-                        <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                          {typeof place.rating === "number" && (
-                            <span
-                              className="inline-flex items-center gap-0.5 rounded-pill bg-clay-soft px-2 py-0.5 text-xs font-bold text-clay-deep"
-                              title="추천지수 (자체 산출)"
-                            >
-                              ★ {place.rating.toFixed(1)}
-                            </span>
-                          )}
-                          {place.hasOnsen && (
-                            <span className="rounded-pill bg-clay/12 px-2 py-0.5 text-xs font-semibold text-clay-deep">
-                              ♨ 온천
-                            </span>
-                          )}
-                          {place.hasSauna && (
-                            <span className="rounded-pill bg-sage/20 px-2 py-0.5 text-xs font-semibold text-pine">
-                              🧖 사우나
-                            </span>
-                          )}
-                          {place.type === "lodging" && (
-                            <span className="rounded-pill bg-pine/12 px-2 py-0.5 text-xs font-semibold text-pine">
-                              🏨 숙소
-                            </span>
-                          )}
-                          {place.tel && (
-                            <span className="text-xs text-bark-soft">
-                              ☎ {place.tel}
-                            </span>
-                          )}
-                          {place.address && (
-                            <span className="text-xs text-bark-soft">
-                              📍 {place.address}
-                            </span>
-                          )}
-                          <a
-                            href={kakaoMapUrl(place)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[24px] items-center py-0.5 text-xs text-onsen font-medium underline decoration-onsen/40 hover:decoration-onsen"
-                          >
-                            카카오맵
-                          </a>
-                          <a
-                            href={naverMapUrl(place)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[24px] items-center py-0.5 text-xs text-onsen font-medium underline decoration-onsen/40 hover:decoration-onsen"
-                          >
-                            네이버맵
-                          </a>
-                        </div>
-                      )}
+                      <p className="text-[15px] leading-relaxed text-ink">{s.reason}</p>
 
                       {s.tip && (
-                        <div className="text-xs text-steam font-medium mt-1.5">
-                          💧 {s.tip}
+                        <p className="flex items-start gap-1.5 text-[14px] leading-relaxed text-ink-2">
+                          <DropIcon className="mt-[3px] h-4 w-4 shrink-0 text-issue" />
+                          {s.tip}
+                        </p>
+                      )}
+
+                      {place && (place.hasOnsen || place.hasSauna) && place.type === "lodging" && (
+                        <p className="flex flex-wrap gap-1.5">
+                          {place.hasOnsen && <span className="tag-plain">온천 보유</span>}
+                          {place.hasSauna && <span className="tag-plain">사우나 보유</span>}
+                        </p>
+                      )}
+
+                      {place?.address && (
+                        <p className="flex items-start gap-1.5 text-[13px] text-ink-2">
+                          <PinIcon className="mt-[2px] h-3.5 w-3.5 shrink-0" />
+                          {place.address}
+                        </p>
+                      )}
+
+                      {place && (
+                        <div className="flex flex-wrap gap-2 pt-0.5">
+                          <a href={kakaoMapUrl(place)} target="_blank" rel="noopener noreferrer" className="chip-link">
+                            카카오맵 <ExternalIcon className="h-3.5 w-3.5" />
+                          </a>
+                          <a href={naverMapUrl(place)} target="_blank" rel="noopener noreferrer" className="chip-link">
+                            네이버맵 <ExternalIcon className="h-3.5 w-3.5" />
+                          </a>
+                          {place.tel && (
+                            <a href={`tel:${place.tel.replace(/[^0-9+]/g, "")}`} className="chip-link tnum">
+                              <PhoneIcon className="h-3.5 w-3.5" />
+                              {place.tel}
+                            </a>
+                          )}
                         </div>
                       )}
 
                       {/* 공식 출처를 직접 확인한 장소는 검증 상태와 확인 날짜를 함께 보여준다.
                           운영 시간·요금은 자주 바뀌므로 여기서 단정하지 않고 출처로 넘긴다. */}
                       {place?.verification && (
-                        <div className="mt-2 rounded-[12px] border border-line bg-cream/70 px-2.5 py-2">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className={
-                                place.verification.status === "official"
-                                  ? "rounded-pill bg-sage/25 px-2 py-0.5 text-xs font-bold text-pine"
-                                  : "rounded-pill bg-cream-2 px-2 py-0.5 text-xs font-bold text-bark-soft"
-                              }
-                            >
-                              {place.verification.status === "official"
-                                ? "✓ 공식 확인"
-                                : "· 확인 중"}
-                            </span>
-                            <span className="text-xs text-bark-soft">
-                              {place.verification.verifiedAt} 기준
-                            </span>
+                        <div className="rounded border border-rule bg-ground/70 px-3 py-2.5 text-[13px] leading-relaxed text-ink-2">
+                          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            {place.verification.status === "official" ? (
+                              <span className="tag-sight">
+                                <CheckIcon className="h-3.5 w-3.5" />
+                                공식 확인
+                              </span>
+                            ) : (
+                              <span className="tag-plain">확인 중</span>
+                            )}
+                            <span className="tnum">{place.verification.verifiedAt} 기준</span>
                             <a
-                              href={
-                                place.verification.officialUrl ??
-                                place.verification.sourceUrl
-                              }
+                              href={place.verification.officialUrl ?? place.verification.sourceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[24px] items-center py-0.5 text-xs text-onsen font-medium underline decoration-onsen/40 hover:decoration-onsen"
+                              className={linkClass}
                             >
                               {place.verification.sourceLabel}
                             </a>
-                          </div>
+                          </p>
                           {place.verification.operatingNote && (
-                            <p className="mt-1 text-xs text-bark-soft leading-relaxed">
-                              {place.verification.operatingNote}
-                            </p>
+                            <p className="mt-1">{place.verification.operatingNote}</p>
                           )}
                         </div>
                       )}
 
                       {place?.usageTip && (
-                        <div className="mt-1.5 text-xs text-bark-soft leading-relaxed">
-                          🧭 {place.usageTip}
-                        </div>
+                        <p className="text-[14px] leading-relaxed text-ink-2">{place.usageTip}</p>
                       )}
 
                       {place?.neighborhood && place.neighborhood.length > 0 && (
-                        <ul className="mt-1.5 space-y-0.5">
+                        <ul className="space-y-1 text-[14px] leading-relaxed text-ink-2">
                           {place.neighborhood.map((n) => (
-                            <li
-                              key={n.title}
-                              className="text-xs text-bark-soft leading-relaxed"
-                            >
-                              {n.type === "food" ? "🍜" : "🏞"}{" "}
-                              <b className="text-bark">{n.title}</b> —{" "}
-                              {n.description}
+                            <li key={n.title} className="flex items-start gap-1.5">
+                              <span className="mt-[3px] shrink-0">
+                                <NeighborIcon kind={n.type === "food" ? "meal" : "sight"} />
+                              </span>
+                              <span>
+                                <b className="font-semibold text-ink">{n.title}</b> — {n.description}
+                              </span>
                             </li>
                           ))}
                         </ul>
                       )}
 
                       {place?.science && (
-                        <details className="mt-1.5">
-                          <summary className="cursor-pointer text-xs font-medium text-onsen">
-                            🔬 {place.science.title}
+                        <details className="group text-[14px]">
+                          <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-semibold text-issue sm:min-h-[32px]">
+                            온열 연구 참고: {place.science.title}
                           </summary>
-                          <p className="mt-1 text-xs text-bark-soft leading-relaxed">
-                            <span className="font-semibold">
-                              {place.science.studyType}
-                            </span>{" "}
-                            · {place.science.summary}{" "}
+                          <p className="mt-1 leading-relaxed text-ink-2">
+                            <span className="font-semibold text-ink">{place.science.studyType}</span> ·{" "}
+                            {place.science.summary}{" "}
                             <a
                               href={place.science.sourceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-onsen underline decoration-onsen/40 hover:decoration-onsen"
+                              className={linkClass}
                             >
                               {place.science.sourceLabel}
                             </a>
@@ -324,18 +242,25 @@ export function CourseView({
                 );
               })}
             </ol>
-          </div>
+          </article>
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-between rounded-card border border-clay/20 bg-clay-soft/60 px-5 py-4">
-        <span className="text-xs font-bold uppercase tracking-eyebrow text-clay">
-          예상 비용
-        </span>
-        <span className="font-serif text-xl font-bold text-clay-deep">
-          약 {course.estCostKrw.toLocaleString()}원
+      <div className="ticket flex items-center justify-between gap-4 px-4 py-4 sm:px-5">
+        <span className="text-[14px] font-bold text-ink-2">예상 비용</span>
+        <span className="tnum font-num text-[30px] font-bold leading-none text-ink">
+          약 {course.estCostKrw.toLocaleString()}
+          <span className="ml-0.5 font-sans text-[16px]">원</span>
         </span>
       </div>
     </section>
+  );
+}
+
+function NeighborIcon({ kind }: { kind: "meal" | "sight" }) {
+  return (
+    <span className={KIND_TEXT[kind]} role="img" aria-label={kind === "meal" ? "주변 맛집" : "주변 볼거리"}>
+      <KindIcon kind={kind} className="h-4 w-4" />
+    </span>
   );
 }

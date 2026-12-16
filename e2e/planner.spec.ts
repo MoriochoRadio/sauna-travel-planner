@@ -83,7 +83,9 @@ test("세부 지역 지정 시 공유 URL에 sigungu이 보존된다", async ({ 
 
   // 공유 URL 복사
   page.on("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "🔗 코스 공유 URL 복사" }).click();
+  await page.getByRole("button", { name: "코스 공유 URL 복사" }).click();
+  // 복사한 주소를 화면에도 보여 준다 — 시군구가 인코딩되어 들어 있어야 한다
+  await expect(page.getByLabel("공유 URL")).toHaveValue(new RegExp("sigungu=" + encodeURIComponent("daegu-수성구")));
   const url = await page.evaluate(() => window.location.origin + "/?region=daegu&sigungu=daegu-수성구&days=2&auto=0");
   await page.goto(url);
   // 라운드트립: 드롭다운에 값 복원
@@ -115,7 +117,7 @@ test("코스 생성 후 '다시 만들기'가 동작한다", async ({ page }) =>
   await expect(page.getByText(/제주 · \d일 코스/)).toBeVisible({ timeout: 20000 });
 });
 
-test("2일차 여행 코스에 숙소(🏨)가 자동 포함된다", async ({ page }) => {
+test("2일차 여행 코스에 숙소가 자동 포함된다", async ({ page }) => {
   await page.goto("/?region=gangwon");
   await page.getByLabel("지역 선택", { exact: true }).selectOption("gangwon");
   await page.getByRole("button", { name: "다음: 사우나 고르기 →" }).click();
@@ -126,6 +128,7 @@ test("2일차 여행 코스에 숙소(🏨)가 자동 포함된다", async ({ pa
   await page.getByRole("button", { name: "코스 만들기" }).click();
 
   await expect(page.getByRole("heading", { name: /강원.*2일 코스/ })).toBeVisible({ timeout: 20000 });
-  // 숙소 배지(🏨)가 코스 내 적어도 1곳에 표시된다
-  await expect(page.getByText("🏨 숙소", { exact: true }).first()).toBeVisible({ timeout: 10000 });
+  // 숙소 종류 태그가 코스 안 적어도 1곳에 표시된다 (아이콘은 SVG, 글자는 "숙소")
+  const course = page.locator("section[aria-labelledby=course-title]");
+  await expect(course.getByText("숙소", { exact: true }).first()).toBeVisible({ timeout: 10000 });
 });

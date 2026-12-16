@@ -3,33 +3,31 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────
-   온기행(溫氣行) 디자인 토큰
-   딥그린(pine)으로 구조를 잡고, 테라코타(clay)를 유일한 강조색으로 쓴다.
-   바탕은 종이 질감의 웜톤이며, 세이지(sage)는 물·김을 가리킬 때만 쓴다.
+   승차권 · 시간표 디자인 토큰 (docs/design/ui-design.md)
+   코스를 "발권"한다. 청색 발권 띠가 구조를 잡고, 탕(사우나·온천)만 열탕 주홍으로
+   표시한다. 식사는 황토, 볼거리는 초록, 숙소는 발권 청색. 색은 종류를 뜻할 때만 쓴다.
+   값은 "R G B" 삼중값 — Tailwind가 알파를 붙여 쓸 수 있게.
    ───────────────────────────────────────────────────────────── */
 :root {
-  --pine: #234034;
-  --pine-soft: #3b5a4b;
-  --pine-deep: #16291f;
-  --clay: #b9603a;
-  --clay-soft: #f6e5da;
-  --clay-deep: #8e4526;
-  --ember: #e08a57;
-  --sage: #7fa893;
-  --paper: #fffcf6;
-  --line: #e5d9c8;
-  --cream: #f7f3ec;
-  --cream-2: #efe5d6;
-  --ink: #2a231d;
-  --ink-soft: #6f6157;
+  --ground: 241 244 246; /* #F1F4F6 승차권 종이 바탕 */
+  --stock: 252 253 254; /* #FCFDFE 표 한 장 */
+  --ink: 20 30 41; /* #141E29 */
+  --ink-2: 74 88 103; /* #4A5867 보조 글자 — ground 위 6.6:1 */
+  --rule: 211 220 227; /* #D3DCE3 */
+  --rule-strong: 167 181 193; /* #A7B5C1 */
 
-  /* 기존 이름 호환 (컴포넌트 CSS가 var(--onsen) 등을 참조한다) */
-  --onsen: var(--clay);
-  --onsen-soft: var(--clay-soft);
-  --onsen-deep: var(--clay-deep);
-  --bark: var(--ink);
-  --bark-soft: var(--ink-soft);
-  --steam: var(--sage);
+  --issue: 31 77 179; /* #1F4DB3 발권 청색 — 흰 글자 7.6:1 */
+  --issue-deep: 22 59 140; /* #163B8C */
+  --issue-soft: 227 235 250; /* #E3EBFA */
+
+  --heat: 194 58 30; /* #C23A1E 열탕 — 흰 바탕 5.5:1 */
+  --heat-soft: 252 234 229; /* #FCEAE5 */
+  --meal: 133 84 0; /* #855400 황토 */
+  --meal-soft: 250 240 218; /* #FAF0DA */
+  --sight: 29 104 69; /* #1D6845 */
+  --sight-soft: 224 240 231; /* #E0F0E7 */
+
+  --header-h: 60px;
 }
 
 html,
@@ -40,323 +38,262 @@ body {
 
 html {
   scroll-behavior: smooth;
-  /* 히어로에서 앵커로 점프할 때 sticky 헤더에 제목이 가리지 않게 */
-  scroll-padding-top: 84px;
+  /* 앵커로 점프할 때 고정 헤더와 단계 띠에 제목이 가리지 않게 */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  accent-color: rgb(var(--issue));
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  background: var(--cream);
-  color: var(--ink);
+  background: rgb(var(--ground));
+  color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* 한글은 어절 단위로 끊어야 읽힌다("됩니/다"처럼 갈라지지 않도록).
-     끊을 수 없는 긴 문자열만 예외로 강제 줄바꿈한다. */
+  /* 한글은 어절 단위로 끊어야 읽힌다. 끊을 수 없는 긴 문자열만 예외로 강제 줄바꿈. */
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
-/* 포커스 링 — 앰버로 통일해 키보드 이동 경로가 또렷하게 보이도록 */
 :focus-visible {
-  outline: 3px solid var(--ember);
-  outline-offset: 3px;
+  outline: 3px solid rgb(var(--issue));
+  outline-offset: 2px;
   border-radius: 4px;
+}
+/* 청색 면 위에서는 흰 링 */
+.on-issue :focus-visible {
+  outline-color: #fff;
+}
+
+::selection {
+  background: rgb(var(--issue) / 0.16);
+  color: rgb(var(--ink));
+}
+
+/* 시각·금액 숫자는 자리를 맞춘다 */
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 @layer components {
-  /* ── 버튼 ── 온기행은 알약(pill) 버튼을 기본형으로 쓴다 ── */
+  /* ── 버튼 ── 발권기 버튼: 각진 모서리, 굵은 글자, 그림자 없음 ── */
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded px-5 text-[15px] font-bold transition-colors duration-150;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 bg-onsen-gradient text-white font-bold min-h-[46px] rounded-pill px-6 transition-all duration-200;
-    box-shadow: 0 14px 30px -14px rgba(185, 96, 58, 0.75);
+    @apply btn bg-issue text-white hover:bg-issue-deep;
   }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 20px 38px -14px rgba(185, 96, 58, 0.8);
-  }
-  .btn-primary:active {
-    transform: translateY(0);
-  }
-  .btn-primary:disabled {
-    @apply opacity-60 cursor-not-allowed;
-    transform: none;
-    box-shadow: none;
+  .btn-quiet {
+    @apply btn border border-rule-strong bg-stock text-ink hover:border-issue hover:text-issue;
   }
 
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 bg-paper text-pine font-bold min-h-[46px] rounded-pill px-6 border border-line transition-all duration-200;
-  }
-  .btn-secondary:hover {
-    @apply border-clay/50 bg-clay-soft/60 text-clay-deep;
-    transform: translateY(-1px);
+  /* 작은 링크 버튼 (지도 열기 등) — 터치 대상 44px */
+  .chip-link {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 rounded border border-rule bg-stock px-3 text-[13px] font-semibold text-ink-2 transition-colors hover:border-issue hover:text-issue sm:min-h-[36px];
   }
 
-  .btn-pine {
-    @apply inline-flex items-center justify-center gap-1.5 bg-pine text-white font-bold min-h-[46px] rounded-pill px-6 transition-all duration-200;
-    box-shadow: 0 16px 34px -18px rgba(22, 41, 31, 0.9);
-  }
-  .btn-pine:hover {
-    @apply bg-pine-soft;
-    transform: translateY(-2px);
-  }
-
-  .btn-ghost {
-    @apply inline-flex items-center justify-center text-bark-soft font-medium min-h-[40px] rounded-pill px-4 transition-colors duration-150;
-  }
-  .btn-ghost:hover {
-    @apply bg-black/5;
-  }
-
-  /* ── 카드 ── */
-  .card {
-    @apply bg-paper rounded-card shadow-card border border-line/70;
-  }
-
-  .glass {
-    background: rgba(255, 252, 246, 0.78);
-    backdrop-filter: blur(14px) saturate(1.15);
-    -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  }
-
-  /* 어두운 배경(pine/히어로) 위에 얹는 유리판 */
-  .glass-dark {
-    background: rgba(19, 34, 27, 0.42);
-    backdrop-filter: blur(16px) saturate(1.1);
-    -webkit-backdrop-filter: blur(16px) saturate(1.1);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  /* 섹션 머리 라벨 (SCENE 01 / FIND YOUR PLACE 같은) */
-  .eyebrow {
-    @apply text-[11px] font-extrabold uppercase tracking-eyebrow text-clay;
-  }
-
-  /* 세그먼트 컨트롤 — 폼 전반의 선택 버튼 공통 스타일 */
+  /* 세그먼트 — 활성 상태는 aria-pressed로만 표현해 접근성 속성과 화면이 어긋나지 않게 */
   .seg {
-    @apply min-h-[44px] rounded-pill border border-line bg-paper px-4 text-sm font-semibold text-bark-soft transition-all duration-200;
+    @apply min-h-[44px] rounded border border-rule-strong bg-stock px-3.5 text-[14px] font-semibold text-ink-2 transition-colors duration-150;
   }
   .seg:hover {
-    @apply border-clay/40 bg-clay-soft/50 text-clay-deep;
+    @apply border-issue text-issue;
   }
   .seg[aria-pressed="true"] {
-    @apply border-transparent bg-pine text-white;
-    box-shadow: 0 14px 28px -16px rgba(22, 41, 31, 0.9);
+    @apply border-issue bg-issue text-white;
   }
 
   .field {
-    @apply w-full min-h-[46px] rounded-btn border border-line bg-paper px-4 py-3 text-sm text-bark outline-none transition;
+    @apply w-full min-h-[48px] rounded border border-rule-strong bg-stock px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors;
   }
   .field:focus {
-    @apply border-clay;
-    box-shadow: 0 0 0 3px rgba(185, 96, 58, 0.18);
+    @apply border-issue;
+    box-shadow: 0 0 0 3px rgb(var(--issue) / 0.18);
+  }
+
+  /* 소제목 위 작은 이름표 (대문자·자간 늘림 없음) */
+  .label {
+    @apply text-[13px] font-bold text-ink-2;
+  }
+
+  /* 장소 종류 태그 */
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-tag px-1.5 py-0.5 text-[12px] font-bold leading-tight;
+  }
+  .tag-heat {
+    @apply tag bg-heat-soft text-heat;
+  }
+  .tag-meal {
+    @apply tag bg-meal-soft text-meal;
+  }
+  .tag-sight {
+    @apply tag bg-sight-soft text-sight;
+  }
+  .tag-stay {
+    @apply tag bg-issue-soft text-issue;
+  }
+  .tag-plain {
+    @apply tag bg-ground text-ink-2;
+  }
+
+  /* ── 표(티켓) 한 장 ── */
+  .ticket {
+    @apply relative rounded bg-stock shadow-ticket;
   }
 }
 
 /* ─────────────────────────────────────────────────────────────
-   3D 레이어
+   승차권 재질
    ───────────────────────────────────────────────────────────── */
 
-/* 틸트 카드 — Tilt.tsx가 --rx/--ry/--gx/--gy를 포인터로 갱신한다.
-   포인터가 없는(터치) 기기와 모션 최소화 설정에서는 전부 정지한다. */
-.tilt {
-  perspective: 900px;
-  perspective-origin: center;
-}
-.tilt-inner {
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, 0, 0);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
-  will-change: transform;
-}
-.tilt[data-active="true"] .tilt-inner {
-  transition: transform 0.12s ease-out, box-shadow 0.3s ease;
-}
-/* 카드 표면을 훑는 광택 — 포인터 위치를 따라간다 */
-.tilt-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    220px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(255, 255, 255, 0.5),
-    rgba(255, 255, 255, 0) 62%
-  );
-  mix-blend-mode: soft-light;
-}
-.tilt[data-active="true"] .tilt-sheen {
-  opacity: 1;
-}
-/* preserve-3d 안에서 앞으로 띄울 요소 */
-.z-lift-sm {
-  transform: translateZ(26px);
-}
-.z-lift {
-  transform: translateZ(48px);
-}
-.z-lift-lg {
-  transform: translateZ(72px);
+/* 위조 방지 무늬처럼 아주 옅은 선 — 소개 영역 바탕에만 */
+.guilloche {
+  background-color: rgb(var(--stock));
+  background-image:
+    repeating-radial-gradient(circle at 12% 120%, transparent 0 13px, rgb(var(--issue) / 0.05) 13px 14px),
+    repeating-radial-gradient(circle at 92% -40%, transparent 0 17px, rgb(var(--issue) / 0.04) 17px 18px);
 }
 
-@media (prefers-reduced-motion: reduce), (pointer: coarse) {
-  .tilt-inner {
-    transform: none !important;
-    transition: none;
+/* 절취선 — 점선 + 양 끝 반원 홈. 홈은 바탕색으로 파낸 것처럼 보이게 한다. */
+.perf {
+  position: relative;
+  border-top: 2px dashed rgb(var(--rule-strong));
+}
+.perf::before,
+.perf::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: rgb(var(--ground));
+}
+.perf::before {
+  left: -9px;
+}
+.perf::after {
+  right: -9px;
+}
+/* guilloche(흰 종이) 위에 놓인 표는 홈도 그 색으로 */
+.guilloche .perf::before,
+.guilloche .perf::after {
+  background: rgb(var(--stock));
+  box-shadow: inset 0 0 0 1px rgb(var(--rule));
+}
+
+/* 발권 — 코스가 도착하면 표가 발권구에서 한 번 밀려 나온다 */
+@keyframes ticket-issue {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, -14px, 0);
   }
-  .tilt-sheen {
-    display: none;
-  }
-  .z-lift-sm,
-  .z-lift,
-  .z-lift-lg {
+  to {
+    clip-path: inset(0 0 0 0);
     transform: none;
   }
 }
-
-/* 스크롤 진입 리빌 — Reveal 컴포넌트가 마운트된 뒤에만 pending을 붙이므로,
-   JS가 꺼져 있거나 실패해도 내용은 항상 보인다. */
-[data-reveal="pending"] {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-issue {
+    animation: ticket-issue 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .step-in {
+    animation: step-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
-[data-reveal="shown"] {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal="pending"] {
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
     opacity: 1;
     transform: none;
   }
-  [data-reveal="shown"] {
-    transition: none;
+}
+
+/* 스켈레톤 — 정적인 회색 막대 대신 발권 중인 것처럼 한 방향으로 흐른다 */
+@keyframes print-line {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.skeleton-line {
+  background: linear-gradient(90deg, rgb(var(--rule) / 0.7) 0%, rgb(var(--rule) / 0.35) 50%, rgb(var(--rule) / 0.7) 100%);
+  background-size: 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-line {
+    animation: print-line 1.4s linear infinite;
   }
 }
 
 /* ─────────────────────────────────────────────────────────────
-   질감 · 모티프
+   지도 (Leaflet)
    ───────────────────────────────────────────────────────────── */
-
-/* 미네랄 온천수 입자감 */
-.grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.04;
-  mix-blend-mode: multiply;
+.map-pin {
+  background: transparent;
+  border: none;
+}
+.map-pin span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(var(--issue));
+  color: #fff;
+  font: 700 12px/1 var(--font-num, "Barlow Condensed"), sans-serif;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(var(--ink) / 0.35);
+}
+.map-pin--sel span {
+  background: rgb(var(--heat));
+}
+.leaflet-container {
+  font-family: inherit;
+  background: rgb(var(--ground));
+}
+.leaflet-container a.leaflet-popup-close-button {
+  min-width: 24px;
 }
 
-/* WebGL을 못 쓰는 환경에서 히어로에 깔리는 CSS 대체 증기 */
-.steam-fallback {
-  background:
-    radial-gradient(60% 45% at 22% 78%, rgba(127, 168, 147, 0.34), transparent 70%),
-    radial-gradient(52% 40% at 74% 62%, rgba(224, 138, 87, 0.3), transparent 72%),
-    radial-gradient(80% 60% at 50% 100%, rgba(255, 250, 240, 0.22), transparent 70%);
-  filter: blur(6px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .steam-fallback {
-    animation: steam-drift 18s ease-in-out infinite alternate;
-  }
-}
-@keyframes steam-drift {
-  0% {
-    transform: translate3d(-2%, 2%, 0) scale(1.04);
-  }
-  100% {
-    transform: translate3d(3%, -3%, 0) scale(1.12);
-  }
-}
-
-/* 온천 물결 링 */
-@keyframes ripple-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: var(--ripple-opacity, 0.5);
-  }
-  50% {
-    transform: scale(1.035);
-    opacity: calc(var(--ripple-opacity, 0.5) * 0.72);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ripple-ring {
-    animation: ripple-breathe 9s ease-in-out infinite;
-    transform-origin: center;
-  }
-}
-
-/* 김(스팀) 실루엣 */
-@keyframes steam-rise {
-  0% {
-    transform: translateY(0) scaleY(1);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(-22px) scaleY(1.3);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .steam-wisp {
-    animation: steam-rise 4.5s ease-in-out infinite;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-scroll-cue,
-  .animate-rise-in,
-  .animate-fade-up {
-    animation: none !important;
-  }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   부속
-   ───────────────────────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
+::-webkit-scrollbar-track {
+  background: rgb(var(--ground));
+}
 ::-webkit-scrollbar-thumb {
-  background: rgba(35, 64, 52, 0.32);
-  border-radius: 9999px;
+  background: rgb(var(--rule-strong));
+  border-radius: 6px;
+  border: 2px solid rgb(var(--ground));
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(35, 64, 52, 0.52);
+  background: rgb(var(--ink-2));
 }
 
-::selection {
-  background: var(--clay-soft);
-  color: var(--clay-deep);
+/* 전국 지도 마커 묶음 — 플러그인 기본 초록·노랑 대신 발권 청색 (플러그인 CSS가 뒤에 붙으므로 선택자를 한 단계 높인다) */
+.leaflet-container .marker-cluster-small,
+.leaflet-container .marker-cluster-medium,
+.leaflet-container .marker-cluster-large {
+  background-color: rgb(var(--issue) / 0.22);
 }
-
-/* 커스텀 지도 핀 */
-.onsen-pin {
-  background: transparent;
-  border: none;
-}
-.pin-dot {
-  display: block;
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: var(--clay);
-  border: 3px solid #fffcf6;
-  box-shadow: 0 4px 10px rgba(142, 69, 38, 0.5);
-  transition: transform 0.15s;
-}
-.pin-dot:hover {
-  transform: scale(1.18);
-}
-.pin-dot--sel {
-  width: 22px;
-  height: 22px;
-  background: var(--pine);
-  box-shadow: 0 5px 14px rgba(22, 41, 31, 0.6);
+.leaflet-container .marker-cluster-small div,
+.leaflet-container .marker-cluster-medium div,
+.leaflet-container .marker-cluster-large div {
+  background-color: rgb(var(--issue));
+  color: #fff;
+  font: 700 13px/30px var(--font-num, "Barlow Condensed"), sans-serif;
 }

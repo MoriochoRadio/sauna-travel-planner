@@ -24,14 +24,10 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       if (this.props.fallback) return this.props.fallback(this.reset);
       return (
-        <div className="card p-6 text-center space-y-3" role="alert">
-          <p className="text-lg">😵 앗, 문제가 생겼어요</p>
-          <p className="text-sm text-bark-soft">{this.state.error.message}</p>
-          <button
-            type="button"
-            onClick={this.reset}
-            className="btn-primary text-sm"
-          >
+        <div className="ticket space-y-3 p-6 text-center" role="alert">
+          <p className="font-display text-[20px] font-bold text-ink">이 부분을 그리다 문제가 생겼어요</p>
+          <p className="text-[14px] text-ink-2">{this.state.error.message}</p>
+          <button type="button" onClick={this.reset} className="btn-primary">
             다시 시도
           </button>
         </div>

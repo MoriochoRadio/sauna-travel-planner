@@ -1,21 +1,20 @@
-/** 코스를 받는 동안 — 표가 인쇄되는 중인 모양 */
+/** 코스를 받는 동안 — 일정 목록과 같은 모양의 자리표시 */
 export function CourseSkeleton() {
   return (
-    <section className="ticket overflow-hidden" aria-busy="true" aria-label="코스 생성 중">
-      <div className="flex items-center gap-3 bg-issue/85 px-5 py-3.5">
-        <span className="h-6 w-14 rounded bg-white/30" />
-        <span className="h-4 w-40 rounded bg-white/25" />
-      </div>
-      <p className="px-5 pt-4 text-[14px] font-semibold text-ink-2" role="status">
-        코스를 짜고 있어요…
+    <section aria-busy="true" aria-label="코스 생성 중">
+      <p className="text-[14px] font-medium text-ink-2" role="status">
+        코스를 짜고 있어요
       </p>
-      <ul className="divide-y divide-rule">
+      <span className="skeleton mt-4 block h-5 w-40" />
+      <span className="skeleton mt-3 block h-2 w-full rounded-full" />
+      <ul className="mt-6 space-y-6">
         {[0, 1, 2, 3].map((s) => (
-          <li key={s} className="grid grid-cols-[52px_minmax(0,1fr)] gap-3 px-5 py-4 sm:grid-cols-[68px_minmax(0,1fr)]">
-            <span className="skeleton-line h-5 w-12 rounded" />
+          <li key={s} className="grid grid-cols-[44px_28px_minmax(0,1fr)] gap-x-3">
+            <span className="skeleton h-4 w-11" />
+            <span className="skeleton h-7 w-7 rounded-full" />
             <span className="space-y-2">
-              <span className="skeleton-line block h-4 w-1/2 rounded" />
-              <span className="skeleton-line block h-3 w-3/4 rounded" />
+              <span className="skeleton block h-4 w-1/2" />
+              <span className="skeleton block h-3 w-3/4" />
             </span>
           </li>
         ))}

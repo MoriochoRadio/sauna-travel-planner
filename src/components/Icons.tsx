@@ -164,3 +164,30 @@ export function BookIcon(p: IconProps) {
     </Svg>
   );
 }
+
+export function ChevronRightIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="m9 6 6 6-6 6" />
+    </Svg>
+  );
+}
+
+export function MapIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="m3.5 6.5 5.5-2.5 6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5Z" />
+      <path d="M9 4v13.5" />
+      <path d="M15 6.5V20" />
+    </Svg>
+  );
+}
+
+export function CopyIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2" />
+      <path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" />
+    </Svg>
+  );
+}

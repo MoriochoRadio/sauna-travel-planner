@@ -10,15 +10,15 @@ test("지역 선택 → 사우나 고르기 → 코스 생성 흐름", async ({ 
   await expect(regionSelect).toContainText("대구");
   await regionSelect.selectOption("daegu");
 
-  await page.getByRole("button", { name: "다음: 사우나 고르기 →" }).click();
+  await page.getByRole("button", { name: "다음: 사우나 고르기" }).click();
 
   // Step 2: 사우나 맵
-  await expect(page.getByText("사우나·온천 지도 (대구)")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "대구 사우나·온천" })).toBeVisible();
   // 하나 골라보기 (첫 카드)
   const firstCard = page.locator("button[aria-pressed]").first();
   await firstCard.click();
 
-  await page.getByRole("button", { name: /선택한 사우나로 →|추천 받기 →/ }).click();
+  await page.getByRole("button", { name: /선택한 사우나로|추천 받기/ }).click();
 
   // Step 3: 부가 옵션
   await page.getByRole("button", { name: "2일" }).click();
@@ -51,9 +51,9 @@ test("소개 문구의 지역 수가 드롭다운(17개 시도 + 경주)과 맞�
 test("사우나를 고르지 않아도 추천 코스가 생성된다", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("지역 선택", { exact: true }).selectOption("jeju");
-  await page.getByRole("button", { name: "다음: 사우나 고르기 →" }).click();
-  await expect(page.getByText("사우나·온천 지도 (제주)")).toBeVisible();
-  await page.getByRole("button", { name: /추천 받기 →/ }).click();
+  await page.getByRole("button", { name: "다음: 사우나 고르기" }).click();
+  await expect(page.getByRole("heading", { name: "제주 사우나·온천" })).toBeVisible();
+  await page.getByRole("button", { name: /추천 받기/ }).click();
   await page.getByRole("button", { name: "코스 만들기" }).click();
 
   const heading = page.getByText(/제주 · \d일 코스/);
@@ -76,8 +76,8 @@ test("세부 지역 지정 시 공유 URL에 sigungu이 보존된다", async ({ 
   await page.getByLabel("지역 선택", { exact: true }).selectOption("daegu");
   const sigunguSelect = page.getByRole("combobox", { name: "세부 지역 선택" });
   await sigunguSelect.selectOption("daegu-수성구");
-  await page.getByRole("button", { name: "다음: 사우나 고르기 →" }).click();
-  await page.getByRole("button", { name: /추천 받기 →/ }).click();
+  await page.getByRole("button", { name: "다음: 사우나 고르기" }).click();
+  await page.getByRole("button", { name: /추천 받기/ }).click();
   await page.getByRole("button", { name: "코스 만들기" }).click();
   await expect(page.getByText(/대구 · \d일 코스/)).toBeVisible({ timeout: 20000 });
 
@@ -106,8 +106,8 @@ test("전국 지도 탭에서 임의 시군구를 자유롭게 선택할 수 있
 test("코스 생성 후 '다시 만들기'가 동작한다", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("지역 선택", { exact: true }).selectOption("jeju");
-  await page.getByRole("button", { name: "다음: 사우나 고르기 →" }).click();
-  await page.getByRole("button", { name: /추천 받기 →/ }).click();
+  await page.getByRole("button", { name: "다음: 사우나 고르기" }).click();
+  await page.getByRole("button", { name: /추천 받기/ }).click();
   await page.getByRole("button", { name: "코스 만들기" }).click();
 
   const heading = page.getByText(/제주 · \d일 코스/);
@@ -120,8 +120,8 @@ test("코스 생성 후 '다시 만들기'가 동작한다", async ({ page }) =>
 test("2일차 여행 코스에 숙소가 자동 포함된다", async ({ page }) => {
   await page.goto("/?region=gangwon");
   await page.getByLabel("지역 선택", { exact: true }).selectOption("gangwon");
-  await page.getByRole("button", { name: "다음: 사우나 고르기 →" }).click();
-  await page.getByRole("button", { name: /추천 받기 →/ }).click();
+  await page.getByRole("button", { name: "다음: 사우나 고르기" }).click();
+  await page.getByRole("button", { name: /추천 받기/ }).click();
   // step3(부가옵션) 도달 대기 — 기간 섹션의 2일 버튼 노출로 확인
   await expect(page.getByRole("button", { name: "2일", exact: true })).toBeVisible({ timeout: 10000 });
   await page.getByRole("button", { name: "2일", exact: true }).click();

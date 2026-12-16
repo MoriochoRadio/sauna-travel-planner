@@ -1,33 +1,35 @@
 import { HotSpringIcon } from "./Icons";
 
-/** 발권 청색 머리 띠. 스크롤해도 맨 위에 붙어 있고, 아래 단계 띠가 그 밑에 붙는다. */
+/** 머리 줄. 지도 앱처럼 얇고 흰 줄에 이름과 메뉴 두 개만 둔다. */
 export function SiteHeader() {
   return (
-    <header className="on-issue sticky top-0 z-40 h-[var(--header-h)] bg-issue text-white">
-      <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 h-[var(--header-h)] border-b border-line bg-surface/95 backdrop-blur-sm">
+      <div className="flex h-full items-center justify-between gap-3 px-4 sm:px-6">
         <a
           href="#top"
-          className="flex min-h-[44px] min-w-0 items-center gap-2.5"
+          className="flex min-h-[44px] min-w-0 items-center gap-2 rounded-md"
           aria-label="사우나 여행 코스 메이커 처음으로"
         >
-          <span className="grid h-8 w-8 shrink-0 sm:h-9 sm:w-9 place-items-center rounded-full bg-white text-heat">
-            <HotSpringIcon className="h-5 w-5" />
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-white">
+            <HotSpringIcon className="h-[18px] w-[18px]" />
           </span>
-          <span className="truncate font-display text-[15px] font-bold min-[380px]:text-[17px] sm:text-[19px]">사우나 여행 코스 메이커</span>
+          <span className="truncate text-[16px] font-bold tracking-[-0.01em] text-ink">사우나 여행 코스 메이커</span>
         </a>
 
-        <nav aria-label="주요 메뉴" className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <nav aria-label="주요 메뉴" className="flex shrink-0 items-center gap-1">
           <a
             href="#guides"
-            className="hidden min-h-[44px] items-center px-3 text-[15px] font-bold text-white/90 hover:text-white hover:underline hover:underline-offset-4 sm:inline-flex"
+            className="inline-flex min-h-[44px] items-center rounded-md px-3 text-[14px] font-medium text-ink-2 hover:bg-sunken hover:text-ink"
           >
             여행 가이드
           </a>
           <a
-            href="#plan"
-            className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded bg-white px-3 text-[14px] sm:px-4 sm:text-[15px] font-bold text-issue transition-colors hover:bg-issue-soft"
+            href="https://github.com/MoriochoRadio/sauna-travel-planner"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden min-h-[44px] items-center rounded-md px-3 text-[14px] font-medium text-ink-2 hover:bg-sunken hover:text-ink sm:inline-flex"
           >
-            코스 만들기
+            소스코드
           </a>
         </nav>
       </div>

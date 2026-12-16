@@ -3,31 +3,32 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────
-   승차권 · 시간표 디자인 토큰 (docs/design/ui-design.md)
-   코스를 "발권"한다. 청색 발권 띠가 구조를 잡고, 탕(사우나·온천)만 열탕 주홍으로
-   표시한다. 식사는 황토, 볼거리는 초록, 숙소는 발권 청색. 색은 종류를 뜻할 때만 쓴다.
+   디자인 토큰 (docs/design/ui-design.md)
+   지도 앱처럼 왼쪽 패널 + 오른쪽 지도. 바탕·글자·선은 무채색이고,
+   색은 지도 핀과 장소 종류에만 쓴다. 탕(사우나·온천)이 이 서비스의 축이라
+   브랜드 색 = 탕 색(주홍). 식사 청록, 볼거리 파랑, 숙소 보라.
    값은 "R G B" 삼중값 — Tailwind가 알파를 붙여 쓸 수 있게.
    ───────────────────────────────────────────────────────────── */
 :root {
-  --ground: 241 244 246; /* #F1F4F6 승차권 종이 바탕 */
-  --stock: 252 253 254; /* #FCFDFE 표 한 장 */
-  --ink: 20 30 41; /* #141E29 */
-  --ink-2: 74 88 103; /* #4A5867 보조 글자 — ground 위 6.6:1 */
-  --rule: 211 220 227; /* #D3DCE3 */
-  --rule-strong: 167 181 193; /* #A7B5C1 */
+  --bg: 246 247 249; /* #F6F7F9 페이지 바탕 */
+  --surface: 255 255 255; /* 패널 */
+  --sunken: 242 244 246; /* #F2F4F6 입력칸·눌린 면 */
+  --ink: 25 31 40; /* #191F28 */
+  --ink-2: 78 89 104; /* #4E5968 보조 글자 — 흰 바탕 7.1:1 */
+  --ink-3: 102 112 127; /* #66707F 메타 글자 — 흰 바탕 5.0:1 */
+  --line: 229 232 235; /* #E5E8EB */
+  --line-strong: 209 214 219; /* #D1D6DB */
 
-  --issue: 31 77 179; /* #1F4DB3 발권 청색 — 흰 글자 7.6:1 */
-  --issue-deep: 22 59 140; /* #163B8C */
-  --issue-soft: 227 235 250; /* #E3EBFA */
+  --brand: 201 64 28; /* #C9401C 탕 주홍 — 흰 글자 5.0:1 */
+  --brand-deep: 168 52 22; /* #A83416 눌림·옅은 바탕 위 글자 */
+  --brand-soft: 253 238 233; /* #FDEEE9 */
 
-  --heat: 194 58 30; /* #C23A1E 열탕 — 흰 바탕 5.5:1 */
-  --heat-soft: 252 234 229; /* #FCEAE5 */
-  --meal: 133 84 0; /* #855400 황토 */
-  --meal-soft: 250 240 218; /* #FAF0DA */
-  --sight: 29 104 69; /* #1D6845 */
-  --sight-soft: 224 240 231; /* #E0F0E7 */
+  --meal: 15 123 102; /* #0F7B66 식사 */
+  --sight: 47 107 214; /* #2F6BD6 볼거리 */
+  --stay: 108 74 182; /* #6C4AB6 숙소 */
 
-  --header-h: 60px;
+  --header-h: 56px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html,
@@ -38,9 +39,8 @@ body {
 
 html {
   scroll-behavior: smooth;
-  /* 앵커로 점프할 때 고정 헤더와 단계 띠에 제목이 가리지 않게 */
-  scroll-padding-top: calc(var(--header-h) + 16px);
-  accent-color: rgb(var(--issue));
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  accent-color: rgb(var(--brand));
   color-scheme: light;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -50,168 +50,133 @@ html {
 }
 
 body {
-  background: rgb(var(--ground));
+  background: rgb(var(--surface));
   color: rgb(var(--ink));
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* 한글은 어절 단위로 끊어야 읽힌다. 끊을 수 없는 긴 문자열만 예외로 강제 줄바꿈. */
+  /* 한글은 어절 단위로 끊는다. 끊을 수 없는 긴 문자열만 강제 줄바꿈. */
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
 :focus-visible {
-  outline: 3px solid rgb(var(--issue));
+  outline: 2px solid rgb(var(--brand));
   outline-offset: 2px;
-  border-radius: 4px;
-}
-/* 청색 면 위에서는 흰 링 */
-.on-issue :focus-visible {
-  outline-color: #fff;
+  border-radius: 6px;
 }
 
 ::selection {
-  background: rgb(var(--issue) / 0.16);
+  background: rgb(var(--brand) / 0.14);
   color: rgb(var(--ink));
 }
 
-/* 시각·금액 숫자는 자리를 맞춘다 */
+/* 시각·금액·거리 숫자는 자리를 맞춘다 */
 .tnum {
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: tabular-nums;
 }
 
 @layer components {
-  /* ── 버튼 ── 발권기 버튼: 각진 모서리, 굵은 글자, 그림자 없음 ── */
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded px-5 text-[15px] font-bold transition-colors duration-150;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-ctl px-5 text-[15px] font-semibold;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease),
+      transform 120ms var(--ease);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
   }
   .btn:disabled {
-    @apply cursor-not-allowed opacity-60;
+    @apply cursor-not-allowed opacity-50;
   }
   .btn-primary {
-    @apply btn bg-issue text-white hover:bg-issue-deep;
+    @apply btn bg-brand text-white hover:bg-brand-deep;
   }
-  .btn-quiet {
-    @apply btn border border-rule-strong bg-stock text-ink hover:border-issue hover:text-issue;
-  }
-
-  /* 작은 링크 버튼 (지도 열기 등) — 터치 대상 44px */
-  .chip-link {
-    @apply inline-flex min-h-[44px] items-center gap-1.5 rounded border border-rule bg-stock px-3 text-[13px] font-semibold text-ink-2 transition-colors hover:border-issue hover:text-issue sm:min-h-[36px];
+  .btn-secondary {
+    @apply btn bg-sunken text-ink hover:bg-line;
   }
 
-  /* 세그먼트 — 활성 상태는 aria-pressed로만 표현해 접근성 속성과 화면이 어긋나지 않게 */
+  /* 장소 줄의 작은 동작(지도 열기·전화) — 글자 버튼. 모바일 터치 44px */
+  .action-link {
+    @apply inline-flex min-h-[44px] items-center gap-1 rounded-md px-2 text-[13px] font-medium text-ink-2 sm:min-h-[32px];
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .action-link:hover {
+    @apply bg-sunken text-ink;
+  }
+
+  /* 세그먼트 컨트롤 — 활성은 aria-pressed로만 표현 */
+  .segmented {
+    @apply grid gap-1 rounded-ctl bg-sunken p-1;
+  }
   .seg {
-    @apply min-h-[44px] rounded border border-rule-strong bg-stock px-3.5 text-[14px] font-semibold text-ink-2 transition-colors duration-150;
+    @apply min-h-[44px] rounded-[7px] px-3 text-[14px] font-medium text-ink-2 sm:min-h-[40px];
+    transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
   }
   .seg:hover {
-    @apply border-issue text-issue;
+    @apply text-ink;
   }
   .seg[aria-pressed="true"] {
-    @apply border-issue bg-issue text-white;
+    @apply bg-surface font-semibold text-ink shadow-seg;
+  }
+
+  /* 고르기 칩 — 취향·기간 */
+  .chip {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line-strong bg-surface px-4 text-[14px] font-medium text-ink-2;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .chip:hover {
+    @apply border-ink-3 text-ink;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-ink bg-ink text-white;
   }
 
   .field {
-    @apply w-full min-h-[48px] rounded border border-rule-strong bg-stock px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors;
+    @apply w-full min-h-[48px] rounded-ctl border border-line-strong bg-surface px-3.5 py-2.5 text-[15px] text-ink outline-none;
+    transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+  }
+  .field:hover {
+    @apply border-ink-3;
   }
   .field:focus {
-    @apply border-issue;
-    box-shadow: 0 0 0 3px rgb(var(--issue) / 0.18);
+    @apply border-brand;
+    box-shadow: 0 0 0 3px rgb(var(--brand) / 0.16);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234E5968' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
   }
 
-  /* 소제목 위 작은 이름표 (대문자·자간 늘림 없음) */
-  .label {
-    @apply text-[13px] font-bold text-ink-2;
+  /* 폼 묶음 제목 */
+  .field-label {
+    @apply text-[15px] font-semibold text-ink;
+  }
+  .field-help {
+    @apply text-[13px] leading-relaxed text-ink-3;
   }
 
-  /* 장소 종류 태그 */
-  .tag {
-    @apply inline-flex items-center gap-1 rounded-tag px-1.5 py-0.5 text-[12px] font-bold leading-tight;
-  }
-  .tag-heat {
-    @apply tag bg-heat-soft text-heat;
-  }
-  .tag-meal {
-    @apply tag bg-meal-soft text-meal;
-  }
-  .tag-sight {
-    @apply tag bg-sight-soft text-sight;
-  }
-  .tag-stay {
-    @apply tag bg-issue-soft text-issue;
-  }
-  .tag-plain {
-    @apply tag bg-ground text-ink-2;
-  }
-
-  /* ── 표(티켓) 한 장 ── */
-  .ticket {
-    @apply relative rounded bg-stock shadow-ticket;
+  /* 메타 정보 칩 — 시설 보유 등 */
+  .meta-tag {
+    @apply inline-flex items-center rounded-md bg-sunken px-1.5 py-0.5 text-[12px] font-medium text-ink-2;
   }
 }
 
-/* ─────────────────────────────────────────────────────────────
-   승차권 재질
-   ───────────────────────────────────────────────────────────── */
-
-/* 위조 방지 무늬처럼 아주 옅은 선 — 소개 영역 바탕에만 */
-.guilloche {
-  background-color: rgb(var(--stock));
-  background-image:
-    repeating-radial-gradient(circle at 12% 120%, transparent 0 13px, rgb(var(--issue) / 0.05) 13px 14px),
-    repeating-radial-gradient(circle at 92% -40%, transparent 0 17px, rgb(var(--issue) / 0.04) 17px 18px);
-}
-
-/* 절취선 — 점선 + 양 끝 반원 홈. 홈은 바탕색으로 파낸 것처럼 보이게 한다. */
-.perf {
-  position: relative;
-  border-top: 2px dashed rgb(var(--rule-strong));
-}
-.perf::before,
-.perf::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: rgb(var(--ground));
-}
-.perf::before {
-  left: -9px;
-}
-.perf::after {
-  right: -9px;
-}
-/* guilloche(흰 종이) 위에 놓인 표는 홈도 그 색으로 */
-.guilloche .perf::before,
-.guilloche .perf::after {
-  background: rgb(var(--stock));
-  box-shadow: inset 0 0 0 1px rgb(var(--rule));
-}
-
-/* 발권 — 코스가 도착하면 표가 발권구에서 한 번 밀려 나온다 */
-@keyframes ticket-issue {
-  from {
-    clip-path: inset(0 0 100% 0);
-    transform: translate3d(0, -14px, 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    transform: none;
-  }
-}
+/* 단계·코스가 바뀔 때 패널 내용이 아래에서 살짝 올라온다 */
 @media (prefers-reduced-motion: no-preference) {
-  .ticket-issue {
-    animation: ticket-issue 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .step-in {
-    animation: step-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .enter {
+    animation: enter 320ms var(--ease) both;
   }
 }
-@keyframes step-in {
+@keyframes enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 6px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
@@ -219,81 +184,186 @@ body {
   }
 }
 
-/* 스켈레톤 — 정적인 회색 막대 대신 발권 중인 것처럼 한 방향으로 흐른다 */
-@keyframes print-line {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
-}
-.skeleton-line {
-  background: linear-gradient(90deg, rgb(var(--rule) / 0.7) 0%, rgb(var(--rule) / 0.35) 50%, rgb(var(--rule) / 0.7) 100%);
-  background-size: 200% 100%;
+/* 스켈레톤 */
+.skeleton {
+  background: rgb(var(--sunken));
+  border-radius: 6px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .skeleton-line {
-    animation: print-line 1.4s linear infinite;
+  .skeleton {
+    animation: skeleton 1.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes skeleton {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
   }
 }
 
 /* ─────────────────────────────────────────────────────────────
-   지도 (Leaflet)
+   지도 (Leaflet · 카카오 공통 핀)
+   OSM 기본 타일은 채도가 높아 핀이 묻힌다. 타일만 채도를 낮춰
+   지도 앱의 옅은 바탕처럼 보이게 하고, 핀·경로가 색을 가진다.
    ───────────────────────────────────────────────────────────── */
-.map-pin {
-  background: transparent;
-  border: none;
-}
-.map-pin span {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 9999px;
-  background: rgb(var(--issue));
-  color: #fff;
-  font: 700 12px/1 var(--font-num, "Barlow Condensed"), sans-serif;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgb(var(--ink) / 0.35);
-}
-.map-pin--sel span {
-  background: rgb(var(--heat));
-}
 .leaflet-container {
   font-family: inherit;
-  background: rgb(var(--ground));
+  background: rgb(var(--sunken));
+}
+.leaflet-tile-pane {
+  filter: saturate(0.3) brightness(1.05) contrast(0.88);
+}
+.leaflet-control-zoom.leaflet-bar {
+  border: 0;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  color: rgb(var(--ink)) !important;
+}
+@media (max-width: 639px) {
+  .leaflet-control-zoom a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 44px !important;
+  }
+}
+.leaflet-tooltip {
+  border: 0;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--ink));
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.14);
 }
 .leaflet-container a.leaflet-popup-close-button {
   min-width: 24px;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+.pin {
+  background: transparent;
+  border: none;
 }
-::-webkit-scrollbar-track {
-  background: rgb(var(--ground));
+/* 번호 핀 — 흰 테두리 원 + 아래 그림자. 색은 장소 종류 */
+.pin span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(var(--pin, var(--ink-2)));
+  color: #fff;
+  font: 700 12px/1 "Pretendard Variable", Pretendard, sans-serif;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 3px 8px rgb(0 0 0 / 0.18);
+  transition: transform 150ms var(--ease);
 }
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--rule-strong));
-  border-radius: 6px;
-  border: 2px solid rgb(var(--ground));
+.pin--bath {
+  --pin: var(--brand);
 }
-::-webkit-scrollbar-thumb:hover {
+.pin--meal {
+  --pin: var(--meal);
+}
+.pin--sight {
+  --pin: var(--sight);
+}
+.pin--stay {
+  --pin: var(--stay);
+}
+.pin--muted span {
+  background: rgb(var(--ink-3));
+}
+.pin--sel span {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 3px rgb(var(--pin, var(--ink)) / 0.28), 0 3px 8px rgb(0 0 0 / 0.2);
+}
+/* 다른 날 핀 — 작고 흐리게 */
+.pin--dim span {
+  opacity: 0.45;
+  font-size: 0;
+}
+/* 시군구 고르기 점 */
+.dot-pin span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
   background: rgb(var(--ink-2));
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+.dot-pin--sel span {
+  background: rgb(var(--brand));
+  box-shadow: 0 0 0 4px rgb(var(--brand) / 0.25), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+/* 좌표가 없는 장소 — 시군구 중심에 "일대" 표시 */
+.area-label {
+  background: transparent;
+  border: none;
+}
+.area-label span {
+  display: inline-block;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: rgb(var(--surface) / 0.94);
+  border: 1px dashed rgb(var(--ink-3));
+  color: rgb(var(--ink-2));
+  font: 600 12px/1.3 "Pretendard Variable", Pretendard, sans-serif;
 }
 
-/* 전국 지도 마커 묶음 — 플러그인 기본 초록·노랑 대신 발권 청색 (플러그인 CSS가 뒤에 붙으므로 선택자를 한 단계 높인다) */
+/* 전국 지도 마커 묶음 — 플러그인 기본 초록·노랑 대신 무채색 */
 .leaflet-container .marker-cluster-small,
 .leaflet-container .marker-cluster-medium,
 .leaflet-container .marker-cluster-large {
-  background-color: rgb(var(--issue) / 0.22);
+  background-color: rgb(var(--ink) / 0.14);
 }
 .leaflet-container .marker-cluster-small div,
 .leaflet-container .marker-cluster-medium div,
 .leaflet-container .marker-cluster-large div {
-  background-color: rgb(var(--issue));
+  background-color: rgb(var(--ink-2));
   color: #fff;
-  font: 700 13px/30px var(--font-num, "Barlow Condensed"), sans-serif;
+  font: 600 12px/30px "Pretendard Variable", Pretendard, sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   플래너 화면 틀 — 넓은 화면: 왼쪽 패널(머리 + 본문) | 오른쪽 지도(고정)
+   좁은 화면: 머리 → 지도 → 본문 순서로 쌓는다.
+   ───────────────────────────────────────────────────────────── */
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "map" "body";
+}
+.planner-head {
+  grid-area: head;
+}
+.planner-map {
+  grid-area: map;
+}
+.planner-body {
+  grid-area: body;
+}
+@media (min-width: 1024px) {
+  .planner {
+    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head map" "body map";
+  }
+  .planner--course {
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+  }
+  .planner-head,
+  .planner-body {
+    border-right: 1px solid rgb(var(--line));
+  }
 }

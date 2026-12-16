@@ -61,3 +61,19 @@ export function naverMapUrl(p: Locatable): string {
 export function kakaoSearchUrl(q: string): string {
   return `https://map.kakao.com/?q=${encodeURIComponent(q)}`;
 }
+
+/** 두 좌표 사이 직선거리(km). 길 따라 걷는 거리가 아니므로 화면에는 "직선"이라고 쓴다. */
+export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const R = 6371;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** 1km 미만은 m 단위(50m 단위 반올림), 그 이상은 소수 한 자리 km */
+export function formatDistance(km: number): string {
+  if (km < 1) return `${Math.max(50, Math.round((km * 1000) / 50) * 50)}m`;
+  return `${km < 10 ? km.toFixed(1) : Math.round(km)}km`;
+}

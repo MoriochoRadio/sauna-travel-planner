@@ -6,9 +6,9 @@ import { getSigungus, getAllSigungus, findSigunguById, nearestSigunguInRegion, t
 import { addOsmTiles, loadLeaflet, loadMarkerCluster } from "@/lib/leaflet";
 
 function dotPin(L: any, selected: boolean) {
-  const size = selected ? 22 : 14;
+  const size = selected ? 18 : 12;
   return L.divIcon({
-    className: `map-pin${selected ? " map-pin--sel" : ""}`,
+    className: `dot-pin${selected ? " dot-pin--sel" : ""}`,
     html: "<span></span>",
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
@@ -21,17 +21,19 @@ export function RegionMapPicker({
   region,
   selectedId,
   onSelect,
+  className = "",
 }: {
   mode?: "region" | "nationwide";
   region?: Region;
   selectedId?: string;
   onSelect: (s: Sigungu) => void;
+  className?: string;
 }) {
   // useMemo로 참조를 안정시켜, region/mode가 그대로인데 부모가 리렌더될 때마다
   // 지도 전체가 파괴·재생성되는 것을 막는다.
   const list = useMemo(
     () => (mode === "nationwide" ? getAllSigungus() : region ? getSigungus(region) : []),
-    [mode, region]
+    [mode, region],
   );
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -49,22 +51,33 @@ export function RegionMapPicker({
   // 지도 만들기 — mode/list가 바뀔 때만
   useEffect(() => {
     let destroyed = false;
+    let ro: ResizeObserver | undefined;
     const el = ref.current;
     if (!el || list.length === 0) return;
 
     loadLeaflet()
-      .then((L) => (mode === "nationwide" ? loadMarkerCluster().catch(() => {}).then(() => L) : L))
+      .then((L) =>
+        mode === "nationwide"
+          ? loadMarkerCluster()
+              .catch(() => {})
+              .then(() => L)
+          : L,
+      )
       .then((L) => {
         if (destroyed || !ref.current) return;
         LRef.current = L;
         const initial = (selectedRef.current && findSigunguById(selectedRef.current)) || list[0];
         // 페이지를 스크롤하다 지도 위에서 휠이 지도 확대로 빨려 들어가지 않게 휠 확대는 끈다
-        const map = L.map(el, { scrollWheelZoom: false }).setView(
+        const map = L.map(el, { scrollWheelZoom: false, zoomControl: false }).setView(
           [initial.lat, initial.lng],
-          mode === "nationwide" ? 7 : 9
+          mode === "nationwide" ? 7 : 9,
         );
         mapRef.current = map;
+        L.control.zoom({ position: "bottomright" }).addTo(map);
         addOsmTiles(L, map);
+        // 넓은 화면에서 지도 칸 크기가 바뀌면(창 크기·모바일 회전) 타일을 다시 맞춘다
+        ro = new ResizeObserver(() => map.invalidateSize());
+        ro.observe(el);
 
         const useCluster = mode === "nationwide" && typeof L.markerClusterGroup === "function";
         const group = useCluster ? L.markerClusterGroup({ maxClusterRadius: 60 }) : L.layerGroup();
@@ -80,6 +93,13 @@ export function RegionMapPicker({
           group.addLayer(marker);
         }
         group.addTo(map);
+        // 지역 지도는 그 지역 시군구가 모두 보이게 맞춘다(선택한 곳이 있으면 그쪽으로)
+        if (mode !== "nationwide" && list.length > 1 && !selectedRef.current) {
+          map.fitBounds(
+            list.map((s) => [s.lat, s.lng]),
+            { padding: [40, 40], maxZoom: 11, animate: false },
+          );
+        }
 
         // 지도 빈 곳 클릭 → 최근접 시군구 (전국 모드는 전체 중, region 모드는 해당 region 내)
         map.on("click", (e: any) => {
@@ -97,7 +117,10 @@ export function RegionMapPicker({
 
     return () => {
       destroyed = true;
+      ro?.disconnect();
       if (mapRef.current) {
+        mapRef.current.stop();
+        mapRef.current.off();
         mapRef.current.remove();
         mapRef.current = null;
       }
@@ -117,32 +140,20 @@ export function RegionMapPicker({
     if (sel && markersRef.current[sel.id]) map.panTo([sel.lat, sel.lng]);
   }, [selectedId]);
 
-  if (list.length === 0) {
-    return (
-      <p className="rounded border border-dashed border-rule-strong px-3.5 py-3 text-[14px] text-ink-2">
-        이 지역은 시군구를 나눠 고르지 않아요. 지역 전체로 코스를 짭니다.
-      </p>
-    );
-  }
-
   return (
-    <div className="space-y-2">
-      <p className="text-[13px] text-ink-2">
-        {mode === "nationwide"
-          ? "전국 지도를 자유롭게 움직여 아무 동네나 클릭하거나, 마커를 눌러 세부 지역을 선택하세요."
-          : "지도에서 동네를 직접 클릭하거나 마커를 눌러 세부 지역을 선택하세요."}
-      </p>
-      {failed ? (
-        <p className="rounded border border-dashed border-rule-strong px-3.5 py-3 text-[14px] text-ink-2">
-          지도를 불러오지 못했어요. 위 목록에서 세부 지역을 골라 주세요.
-        </p>
-      ) : (
-        <div
-          ref={ref}
-          className="relative z-0 h-64 w-full overflow-hidden rounded border border-rule-strong sm:h-72"
-          aria-label="세부 지역 선택 지도"
-        />
+    <div className={`relative isolate overflow-hidden bg-sunken ${className}`}>
+      {list.length > 0 && !failed && (
+        <div ref={ref} className="absolute inset-0 z-0" role="region" aria-label="세부 지역 선택 지도" />
       )}
+      <p className="absolute left-3 right-3 top-3 z-[500] w-fit max-w-[calc(100%-24px)] rounded-ctl bg-surface px-3.5 py-2.5 text-[13px] leading-snug text-ink-2 shadow-float">
+        {list.length === 0
+          ? "이 지역은 시군구를 나눠 고르지 않아요. 지역 전체로 코스를 짭니다."
+          : failed
+            ? "지도를 불러오지 못했어요. 목록에서 세부 지역을 골라 주세요."
+            : mode === "nationwide"
+              ? "전국 지도를 자유롭게 움직여 아무 동네나 클릭하거나, 점을 눌러 세부 지역을 고르세요."
+              : "지도에서 동네를 클릭하거나 점을 눌러 세부 지역을 고르세요."}
+      </p>
     </div>
   );
 }

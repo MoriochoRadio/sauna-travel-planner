@@ -1,23 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Sunflower } from "next/font/google";
 import "./globals.css";
-
-// 제목 — 승차권 인쇄체처럼 폭이 좁은 고딕. 한글 글꼴은 유니코드 범위별 조각이 많아
-// 미리 받지 않고(next/font가 서브셋 없는 글꼴은 preload하지 않는다) 필요한 조각만 받는다. 빌드 시 자체 호스팅된다.
-const display = Sunflower({
-  weight: ["500", "700"],
-  display: "swap",
-  variable: "--font-display",
-  fallback: ["Apple SD Gothic Neo", "Malgun Gothic", "sans-serif"],
-});
-
-// 시각·금액 숫자 — 시간표의 좁은 숫자
-const numerals = Barlow_Condensed({
-  weight: ["600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-num",
-});
 
 const siteUrl = "https://sauna-travel-planner.vercel.app";
 const description =
@@ -41,13 +23,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // 머리 띠(발권 청색)와 브라우저 크롬 색을 맞춘다
-  themeColor: "#1F4DB3",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${display.variable} ${numerals.variable}`}>
+    <html lang="ko">
+      <head>
+        {/* 본문 글꼴 Pretendard — 쓰는 글자 조각만 받는 동적 서브셋(jsDelivr). 실패하면 시스템 한글 글꼴 */}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          crossOrigin=""
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

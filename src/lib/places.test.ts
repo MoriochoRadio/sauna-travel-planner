@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { stopKind, kindLabel, kakaoMapUrl } from "./places";
+import { stopKind, kindLabel, kakaoMapUrl, distanceKm, formatDistance } from "./places";
 
 describe("stopKind — 코스 한 줄의 종류", () => {
   it("장소 유형으로 정한다 (식당이 사우나로 표시되던 문제)", () => {
@@ -28,5 +28,20 @@ describe("지도 링크", () => {
     expect(kakaoMapUrl({ name: "허심청", city: "부산 동래구" })).toBe(
       "https://map.kakao.com/?q=" + encodeURIComponent("허심청 부산 동래구"),
     );
+  });
+});
+
+describe("직선거리", () => {
+  it("허심청 → 해운대 해수욕장은 약 9km", () => {
+    const d = distanceKm({ lat: 35.2206, lng: 129.0828 }, { lat: 35.1587, lng: 129.1604 });
+    expect(d).toBeGreaterThan(9);
+    expect(d).toBeLessThan(11);
+  });
+
+  it("짧은 거리는 m, 긴 거리는 km로 쓴다", () => {
+    expect(formatDistance(0.43)).toBe("450m");
+    expect(formatDistance(0.01)).toBe("50m");
+    expect(formatDistance(2.34)).toBe("2.3km");
+    expect(formatDistance(23.6)).toBe("24km");
   });
 });

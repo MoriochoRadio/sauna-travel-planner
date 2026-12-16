@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// 승차권·시간표 디자인 토큰. 값의 정본은 src/app/globals.css의 :root 변수이고,
+// 디자인 토큰. 값의 정본은 src/app/globals.css의 :root 변수이고,
 // 여기서는 그 변수를 Tailwind 이름으로 노출한다. 규칙은 docs/design/ui-design.md.
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
@@ -11,27 +11,27 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // 바탕 · 종이 · 잉크
-        ground: v("ground"),
-        stock: v("stock"),
+        bg: v("bg"),
+        surface: v("surface"),
+        sunken: v("sunken"),
         ink: v("ink"),
         "ink-2": v("ink-2"),
-        rule: v("rule"),
-        "rule-strong": v("rule-strong"),
-        // 발권 청색 — 머리 띠, 주 버튼, 선택 상태, 숙소
-        issue: v("issue"),
-        "issue-deep": v("issue-deep"),
-        "issue-soft": v("issue-soft"),
-        // 장소 종류 — 색은 종류를 뜻할 때만 쓴다
-        heat: v("heat"),
-        "heat-soft": v("heat-soft"),
+        "ink-3": v("ink-3"),
+        line: v("line"),
+        "line-strong": v("line-strong"),
+        // 브랜드 = 탕 색. 주 버튼, 선택, 탕 핀
+        brand: v("brand"),
+        "brand-deep": v("brand-deep"),
+        "brand-soft": v("brand-soft"),
+        // 장소 종류 — 지도 핀과 목록 점에만 쓴다
         meal: v("meal"),
-        "meal-soft": v("meal-soft"),
         sight: v("sight"),
-        "sight-soft": v("sight-soft"),
+        stay: v("stay"),
       },
       fontFamily: {
         sans: [
+          '"Pretendard Variable"',
+          "Pretendard",
           "-apple-system",
           "BlinkMacSystemFont",
           '"Apple SD Gothic Neo"',
@@ -39,20 +39,17 @@ module.exports = {
           '"Segoe UI"',
           "sans-serif",
         ],
-        // next/font가 변수를 심는다. 로드에 실패해도 선언 전체가 무효가 되지 않도록 폴백을 함께 준다.
-        display: ["var(--font-display, 'Sunflower')", '"Apple SD Gothic Neo"', '"Malgun Gothic"', "sans-serif"],
-        num: ["var(--font-num, 'Barlow Condensed')", '"Arial Narrow"', "sans-serif"],
       },
       borderRadius: {
-        DEFAULT: "6px",
-        tag: "4px",
+        ctl: "10px",
+        card: "14px",
       },
       boxShadow: {
-        // 종이 한 장이 바탕에서 살짝 떠 있는 정도. 색 번짐(글로) 없음.
-        ticket: "0 1px 0 rgb(var(--rule-strong) / 0.6), 0 10px 24px -18px rgb(var(--ink) / 0.45)",
+        seg: "0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.04)",
+        float: "0 1px 2px rgb(0 0 0 / 0.06), 0 6px 20px rgb(0 0 0 / 0.08)",
       },
       maxWidth: {
-        measure: "62ch",
+        measure: "40rem",
       },
     },
   },

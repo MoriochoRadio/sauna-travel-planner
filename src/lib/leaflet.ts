@@ -69,13 +69,25 @@ export function addOsmTiles(L: any, map: any) {
   }).addTo(map);
 }
 
-/** 번호가 찍힌 핀(사우나 목록 번호와 같다). 선택된 핀은 열탕색. */
-export function numberedPin(L: any, label: string, selected: boolean) {
-  const size = selected ? 30 : 24;
+/** 번호 핀. 색은 장소 종류(kind), 선택된 핀은 조금 크게, 다른 날 핀은 작고 흐리게. */
+export function numberedPin(
+  L: any,
+  label: string,
+  opts: { kind?: "bath" | "meal" | "sight" | "stay"; selected?: boolean; dim?: boolean } = {}
+) {
+  const size = opts.dim ? 14 : opts.selected ? 30 : 26;
+  const cls = ["pin", opts.kind ? `pin--${opts.kind}` : "pin--muted", opts.selected ? "pin--sel" : "", opts.dim ? "pin--dim" : ""]
+    .filter(Boolean)
+    .join(" ");
   return L.divIcon({
-    className: `map-pin${selected ? " map-pin--sel" : ""}`,
+    className: cls,
     html: `<span>${label}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   });
+}
+
+/** 좌표가 없는 장소를 시군구 중심에 "해운대구 일대 · 2, 3"처럼 표시하는 글자 표지 */
+export function areaLabel(L: any, html: string) {
+  return L.divIcon({ className: "area-label", html: `<span>${html}</span>`, iconSize: [0, 0] });
 }

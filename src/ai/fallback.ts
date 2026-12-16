@@ -147,8 +147,16 @@ function buildDay(
       time: "21:00",
       placeId: lodging.id,
       title: lodging.name,
-      reason: `온천·사우나 완비 숙소에서 하루 마무리 (${lodging.hasOnsen ? "온천" : "사우나"} 보유)`,
-      tip: "숙소 온천은 밤에도 운영되는지 확인하세요.",
+      // 온천·사우나 보유 숙소가 없으면 일반 숙소로 채운다. 그때 "완비"라고 쓰면 사실과 다르다.
+      reason: lodging.hasOnsen
+        ? "온천을 갖춘 숙소에서 하루 마무리"
+        : lodging.hasSauna
+          ? "사우나를 갖춘 숙소에서 하루 마무리"
+          : "다음 날을 위해 일찍 쉬는 숙소",
+      tip:
+        lodging.hasOnsen || lodging.hasSauna
+          ? "숙소 온천·사우나가 밤에도 운영되는지 확인하세요."
+          : undefined,
     });
   }
 

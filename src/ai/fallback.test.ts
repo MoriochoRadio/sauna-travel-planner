@@ -41,6 +41,21 @@ describe("fallbackCourse — 새 기능 (사우나 먼저 고르기 / 온천중�
     expect(place?.hasOnsen || place?.hasSauna).toBe(true);
   });
 
+  it("숙소 stop의 설명은 숙소가 실제로 갖춘 시설만 말한다", () => {
+    // 온천·사우나 보유 숙소가 없을 때 일반 숙소로 채우므로, 모든 지역·날짜에서 확인한다
+    for (const region of regions) {
+      const course = fallbackCourse({ ...base, region: region.id, days: 3, includeLodging: true }, region);
+      for (const day of course.days) {
+        for (const stop of day.stops) {
+          const place = region.places.find((p) => p.id === stop.placeId);
+          if (place?.type !== "lodging") continue;
+          if (stop.reason.includes("온천")) expect(place.hasOnsen).toBe(true);
+          if (stop.reason.includes("사우나")) expect(place.hasSauna).toBe(true);
+        }
+      }
+    }
+  });
+
   it("숙소 추천이 꺼지면 lodging stop이 없다", () => {
     const region = getRegion("gangwon")!;
     const course = fallbackCourse({ ...base, includeLodging: false }, region);

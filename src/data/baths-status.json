@@ -1,17 +1,17 @@
 {
-  "lastAttemptAt": "2026-12-23T07:16:11.719Z",
+  "lastAttemptAt": "2026-12-23T07:17:13.604Z",
   "result": "in_progress",
-  "stoppedBy": "호출 상한 60건 도달",
+  "stoppedBy": "호출 상한 650건 도달",
   "changed": true,
-  "calls": 60,
-  "maxCalls": 60,
+  "calls": 650,
+  "maxCalls": 650,
   "callsByOp": {
     "areaBasedList2": 2,
     "searchKeyword2": 6,
-    "detailCommon2": 11,
-    "detailIntro2": 21,
-    "detailInfo2": 11,
-    "locationBasedList2": 9
+    "detailCommon2": 116,
+    "detailIntro2": 296,
+    "detailInfo2": 116,
+    "locationBasedList2": 114
   },
   "listCounts": {
     "EX050100": 94,
@@ -22,20 +22,20 @@
     "스파": 136
   },
   "saved": {
-    "baths": 11,
-    "withNearby": 3,
-    "places": 39,
-    "excluded": 0
+    "baths": 113,
+    "withNearby": 41,
+    "places": 489,
+    "excluded": 14
   },
   "thisRun": {
-    "details": 11,
-    "nearby": 3,
-    "intros": 10
+    "details": 116,
+    "nearby": 38,
+    "intros": 180
   },
   "remaining": {
-    "details": 116,
-    "nearby": 8,
-    "intros": 5
+    "details": 0,
+    "nearby": 72,
+    "intros": 4
   },
   "dropped": [],
   "coordSkipped": [],

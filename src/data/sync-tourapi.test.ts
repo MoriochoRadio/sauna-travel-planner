@@ -138,7 +138,7 @@ async function runSync(ldong: Sido[] | null): Promise<Run> {
   try {
     mkdirSync(join(dir, "scripts"));
     mkdirSync(join(dir, "src", "data"), { recursive: true });
-    for (const f of ["sync-tourapi.mjs", "sync-tourapi-lib.mjs"]) {
+    for (const f of ["sync-tourapi.mjs", "sync-tourapi-lib.mjs", "tourapi-client.mjs"]) {
       copyFileSync(fileURLToPath(new URL(`../../scripts/${f}`, import.meta.url)), join(dir, "scripts", f));
     }
     copyFileSync(fileURLToPath(new URL("./sigungu.generated.ts", import.meta.url)), join(dir, "src", "data", "sigungu.generated.ts"));

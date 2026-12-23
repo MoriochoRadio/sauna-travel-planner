@@ -14,13 +14,14 @@
 // 지역 조건은 법정동 코드(lDongRegnCd/lDongSignguCd) — 시도 코드는 ldongCode2에서 이름으로 찾는다.
 // 지역 정의·좌표 검사는 sync-tourapi-lib.mjs.
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from "node:fs";
-import http from "node:http";
-import https from "node:https";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import {
   REGIONS, FALLBACK_SIDO_CODES, cityOf, acceptsCity, resolveRegionQueries, parseAnchors, coordProblem,
 } from "./sync-tourapi-lib.mjs";
+import {
+  DEFAULT_BASE, HumanActionError, NetworkError, MAX_CONSECUTIVE_NETWORK_FAILS, createTourApi, itemsOf,
+} from "./tourapi-client.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "../src/data/seed.enriched.ts");
@@ -28,90 +29,12 @@ const STATUS_OUT = resolve(__dirname, "../src/data/sync-status.json");
 const SIGUNGU_SRC = resolve(__dirname, "../src/data/sigungu.generated.ts");
 const KEY = process.env.TOURAPI_KEY;
 // 로컬 검증용 재정의 (예: 존재하지 않는 호스트로 네트워크 실패 재현)
-const BASE = process.env.TOURAPI_BASE || "https://apis.data.go.kr/B551011/KorService2";
+const BASE = process.env.TOURAPI_BASE || DEFAULT_BASE;
 
-// ── 호출 정책 ──
-// GitHub 러너 → apis.data.go.kr 연결이 간헐적으로 10초(fetch 기본 연결 타임아웃)를 넘겨
-// 전 지역이 한꺼번에 실패한 적이 있다. 연결 대기를 늘리고, 일시 오류만 백오프 재시도한다.
-const TIMEOUT_MS = 30_000;          // 연결·응답 대기 (소켓 무응답 기준)
-const MAX_ATTEMPTS = 4;             // 최초 1회 + 재시도 3회
-const BACKOFF_MS = 2_000;           // 2초 → 4초 → 8초
-const MAX_CONSECUTIVE_NETWORK_FAILS = 3; // 연결 자체가 연속 실패하면 나머지 호출은 생략
 const STALE_ALERT_DAYS = 20;        // 주 1회 기준 3회 연속 전체 실패(21일)에서 알림, 크론 지연 여유 1일
 
-// 사람이 조치해야 하는 응답 (공공데이터포털 게이트웨이 errMsg / 인증 실패 HTTP 상태)
-// 예) 키 없음 → 401 SERVICE_KEY_IS_NULL, 미등록 키 → 403 SERVICE_KEY_IS_NOT_REGISTERED_ERROR
-const KEY_ERRORS = [
-  "SERVICE_KEY_IS_NULL",
-  "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
-  "DEADLINE_HAS_EXPIRED_ERROR",     // 활용기간 만료
-  "SERVICE_ACCESS_DENIED_ERROR",
-  "UNREGISTERED_IP_ERROR",
-  "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
-];
-
-class HumanActionError extends Error {}
-class NetworkError extends Error {}   // 연결 실패·타임아웃 (재시도 대상)
-class RetryableError extends Error {} // 429·5xx (재시도 대상)
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-function get(url) {
-  const lib = url.startsWith("http:") ? http : https;
-  return new Promise((resolveGet, reject) => {
-    const req = lib.get(url, { timeout: TIMEOUT_MS }, (res) => {
-      let body = "";
-      res.setEncoding("utf8");
-      res.on("data", (c) => (body += c));
-      res.on("end", () => resolveGet({ status: res.statusCode, body }));
-      res.on("error", reject);
-    });
-    req.on("timeout", () => req.destroy(Object.assign(new Error(`${TIMEOUT_MS / 1000}초 내 응답 없음`), { code: "ETIMEDOUT" })));
-    req.on("error", reject);
-  });
-}
-
-async function requestOnce(url) {
-  let res;
-  try { res = await get(url); }
-  catch (e) { throw new NetworkError(`연결 실패: ${e.message || e.code || e}`); }
-  const { status, body } = res;
-  const keyError = KEY_ERRORS.find((c) => body.includes(c));
-  if (keyError || status === 401 || status === 403) {
-    throw new HumanActionError(`키/권한 오류 ${keyError || `HTTP ${status}`}`);
-  }
-  if (status === 429 || status >= 500) throw new RetryableError(`HTTP ${status}`);
-  if (status !== 200) throw new Error(`HTTP ${status}`);
-  let json;
-  try { json = JSON.parse(body); } catch { throw new Error(`JSON 아닌 응답: ${body.slice(0, 80)}`); }
-  const header = json?.response?.header ?? json; // 파라미터 오류 등은 최상위에 resultCode가 온다
-  if (header?.resultCode && !/^0+$/.test(header.resultCode)) {
-    throw new Error(`resultCode ${header.resultCode} ${header.resultMsg ?? ""}`.trim());
-  }
-  return json;
-}
-
-async function request(op, params) {
-  const qs = new URLSearchParams({
-    serviceKey: KEY, MobileOS: "ETC", MobileApp: "saunaplanner", _type: "json", ...params,
-  });
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await requestOnce(`${BASE}/${op}?${qs}`);
-    } catch (e) {
-      const retryable = e instanceof NetworkError || e instanceof RetryableError;
-      if (!retryable || attempt === MAX_ATTEMPTS) throw e;
-      const wait = BACKOFF_MS * 2 ** (attempt - 1);
-      console.warn(`   ↻ ${e.message} — ${wait / 1000}초 후 재시도 (${attempt}/${MAX_ATTEMPTS - 1})`);
-      await sleep(wait);
-    }
-  }
-}
-
-const itemsOf = (json) => {
-  const raw = json?.response?.body?.items?.item;
-  return !raw ? [] : Array.isArray(raw) ? raw : [raw];
-};
+// 요청·재시도 정책은 tourapi-client.mjs
+const { request } = createTourApi({ key: KEY, base: BASE });
 
 // arrange C = 최근 수정순. 제목 가나다순이면 "가"로 시작하는 곳만 뽑혀 지역 대표성이 없다.
 // 광주·전남이 통합 시도 코드 하나를 같이 쓰면 같은 조회가 두 번 나오므로 실행 중에는 결과를 재사용한다.

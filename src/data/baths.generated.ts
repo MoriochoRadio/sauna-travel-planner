@@ -3,13 +3,1278 @@
 // 여는 시간·쉬는 날·요금 해석은 src/data/tour-parse.ts가 맡는다.
 import type { TourBath, TourPlace, ExcludedBath } from "./tour-raw";
 
-export const bathsGeneratedAt: string | null = null;
+export const bathsGeneratedAt: string | null = "2026-12-23T07:16:11.719Z";
 
 // 온천·사우나·찜질방 (contentid → 상세)
-export const tourBaths: Record<string, TourBath> = {};
+export const tourBaths: Record<string, TourBath> = {
+ "126647": {
+  "contentid": "126647",
+  "contenttypeid": "12",
+  "title": "문경종합온천",
+  "addr1": "경상북도 문경시 문경읍 온천2길 24",
+  "mapx": "128.1091111452",
+  "mapy": "36.7299995872",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261218165820",
+  "zipcode": "36918",
+  "homepage": "http://www.mgspring.com",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/50/3408350_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/50/3408350_image3_1.jpg",
+  "cpyrhtDivCd": "Type3",
+  "overview": "문경종합온천은 1995년 말 경상북도로부터 온천지구로 지정 고시되어 지난 2001년 3월 24일 개장하였으며 지하 900m 화강암과 석회암층 사이에서 분출한 칼슘 중탄산천과 지하 750m 화강암층에서 분출한 알칼리성 온천수를 공급하고 있다. 특히 황토색 빛깔을 띠고 있는 칼슘, 중탄산천은 만성질환 류머티즘, 만성 피부염, 알레르기 피부염, 심장병 치료에 효능이 있고 또한 알칼리성 온천 만성질환 상처 회복, 호흡작용 촉진 효과, 병후 회복기 등에 효능이 있다고 알려져 있다. 한 번의 입장으로 2가지 온천을 즐길 수 있는 전국 유일의 복합 보양 온천으로 주변 관광지 문경새재도립공원, 문경석탄박물관, 대야산 용추계곡, 선유동계곡, 문경 활공장 그리고 태조 왕건 촬영장 등을 방문 후 피로 해소와 휴식을 취하기 좋은 공간이다.",
+  "intro": {
+   "infocenter": "054-571-2002",
+   "restdate": "연중무휴",
+   "usetime": "06:00~20:00 (매표 마감 19:30)",
+   "parking": "가능요금 (무료)"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "- 일반 9,000원\n- 소인(4~7세) 7,000원\n- 단체(30인 이상) 8,000원"
+   },
+   {
+    "infoname": "한국어안내서비스",
+    "infotext": "가능"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z",
+  "nearby": {
+   "food": [
+    {
+     "id": "1830280",
+     "m": 228
+    },
+    {
+     "id": "2841247",
+     "m": 462
+    },
+    {
+     "id": "2433787",
+     "m": 620
+    },
+    {
+     "id": "2900647",
+     "m": 2250
+    },
+    {
+     "id": "1058437",
+     "m": 2725
+    }
+   ],
+   "sight": [
+    {
+     "id": "3346734",
+     "m": 335
+    },
+    {
+     "id": "2717486",
+     "m": 386
+    },
+    {
+     "id": "1955024",
+     "m": 1450
+    },
+    {
+     "id": "2554515",
+     "m": 1724
+    },
+    {
+     "id": "2720027",
+     "m": 2770
+    }
+   ],
+   "stay": [
+    {
+     "id": "819849",
+     "m": 81
+    },
+    {
+     "id": "2609912",
+     "m": 2148
+    },
+    {
+     "id": "4175880",
+     "m": 3586
+    }
+   ]
+  },
+  "nearbyAt": "2026-12-23T07:16:11.719Z"
+ },
+ "127608": {
+  "contentid": "127608",
+  "contenttypeid": "12",
+  "title": "마금산원탕",
+  "addr1": "경상남도 창원시 의창구 북면 천주로 1167",
+  "mapx": "128.6094468680",
+  "mapy": "35.3543701831",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20261218095523",
+  "zipcode": "51101",
+  "homepage": "http://www.mageumsanspa.co.kr/",
+  "overview": "마금산원탕은 지역 이름을 따 북면 온천이라고도 한다. 창원시 의창동에서 지방도 1045선을 따라 북쪽으로 13㎞ 지점, 자동차로 20분가량 거리인 마금산(해발 200m) 기슭에 자리 잡고 있다. 이 온천은 아무리 퍼 올려도 마르지 않아 ‘신비의 샘’으로 알려져 있다. 현재까지도 마금산온천은 각종 질환에 효험이 있는 것으로 유명하다. 마금산온천의 온천수를 마시면 간 질환, 만성 변비, 당뇨병, 비만증, 위장병에 좋고, 이 온천수로 목욕하면 신경통, 관절염, 습진, 창상 등에 효험이 있는 것으로 알려져 있다. 특히 격렬한 신경통과 류마티스, 잠수병 등에 특효가 있어 멀리서 찾아오는 사람들이 많다. 수온 55℃ 이상을 유지하는 약알칼리성 온천으로 온천수의 주성분은 나트륨, 라듐, 망간, 황산이온 등 20여 종의 광물질을 함유하고 있어 관절염, 부인병, 신경통, 잠수병 등에 효능이 있는 것으로 알려져 있다. 또한 온천 주변에 빼어난 산세를 자랑하는 천마산, 마금산, 백월산(400m) 등이 있어 온천욕과 함께 등산을 겸할 수 있다.\n\n마금산온천은 에 온천수가 나왔다는 기록이 있다. 또한, 마금산온천에 대한 문헌 기록은 조선 초엽에 나타난다. 조선 초엽에 마금산 계곡에서 솟아난 약수가 각종 질환에 효험이 있다는 소문이 나자, 전국에서 사람들이 모여들었으나, 모여든 사람들이 지역 주민들에게 민폐를 끼치게 되어 약수를 매몰하였다는 기록이 있다. 1927년 당시 마산도립병원장으로 있던 일본인 돋구나가 씨가 간이 욕탕 시설을 하여 요양 장소로 이용하다가 해방과 더불어 지역 주민인 손진일 때가 본격적으로 개발하였다.",
+  "intro": {
+   "infocenter": "055-298-4400",
+   "restdate": "연중무휴",
+   "usetime": "[온천] \n05:00~21:00 \n[가족탕]\n05:00~24:00",
+   "parking": "가능",
+   "chkbabycarriage": "없음"
+  },
+  "info": [
+   {
+    "infoname": "시설이용료",
+    "infotext": "[대중탕] \n- 대인 9,000원\n- 소인 (7세 미만) 6,000원\n[대중탕+물놀이장]\n- 대인 15,000원\n- 소인 (7세 미만) 12,000원\n[가족탕]\n- 일반실 25,000원\n- 준특실 35,000원\n- 특실 45,000원"
+   },
+   {
+    "infoname": "주차요금",
+    "infotext": "무료"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z",
+  "nearby": {
+   "food": [
+    {
+     "id": "2906527",
+     "m": 530
+    },
+    {
+     "id": "2838705",
+     "m": 904
+    },
+    {
+     "id": "2841646",
+     "m": 4997
+    },
+    {
+     "id": "2842194",
+     "m": 5857
+    },
+    {
+     "id": "2901318",
+     "m": 6702
+    }
+   ],
+   "sight": [
+    {
+     "id": "1985839",
+     "m": 600
+    },
+    {
+     "id": "2763743",
+     "m": 2477
+    },
+    {
+     "id": "2783882",
+     "m": 2775
+    },
+    {
+     "id": "126769",
+     "m": 3219
+    },
+    {
+     "id": "2774824",
+     "m": 3755
+    }
+   ],
+   "stay": [
+    {
+     "id": "816762",
+     "m": 265
+    },
+    {
+     "id": "3075690",
+     "m": 8998
+    },
+    {
+     "id": "136211",
+     "m": 9337
+    }
+   ]
+  },
+  "nearbyAt": "2026-12-23T07:16:11.719Z"
+ },
+ "127847": {
+  "contentid": "127847",
+  "contenttypeid": "12",
+  "title": "담양리조트 온천",
+  "addr1": "전남광주통합특별시 담양군 금성면 금성산성길 202",
+  "mapx": "127.0255000000",
+  "mapy": "35.3654000000",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261218165820",
+  "zipcode": "57301",
+  "homepage": "http://www.damyangresort.com",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/37/3077537_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/37/3077537_image3_1.jpg",
+  "cpyrhtDivCd": "Type3",
+  "overview": "담양리조트 온천은 담양 관광호텔과 담양온천, 잔디광장과 수목원·소류지, 이벤트광장 등의 시설을 갖추고 있는 종합휴양지이다. 담양온천은 지하 1층, 지상 1층 규모로 남·여 대온천탕과 여러 가지 이벤트탕 및 노천탕으로 구성되어 있고 찜질방과 피부 미용실, 마사지실을 갖추고 있다. 온천수에는 게르마늄, 스트론튬, 황산이온, 칼슘, 리튬 등 20여 종의 총용존고형물을 함유하고 있다. 특히 게르마늄은 인체의 50억 개의 혈관을 통해 산소를 풍부히 공급해 세포의 활성화와 피를 맑게 해주며 인체의 면역체계를 증가시켜주는 원소라고 알려져 있다. 또한 스트론튬은 전국 평균치에 대비 ㎖/ℓ당 3.4배나 많아 현대인의 스트레스 해소와 뇌 속 신경전달 체계에 영향을 미처 뇌졸증 환자나 뇌막의 감염성 질환, 말초신경, 외상 후유증, 척추막염증, 신경쇠약, 관절염, 피부 등에 특히 효과가 있다. 여름에는 수영장도 운영하는 전천후 휴식 레저공간이다. 담양리조트 내에 호텔이 있어 온천을 즐긴후 숙박이 가능해서 휴식과 힐링에 적합하다.",
+  "intro": {
+   "infocenter": "0507-1495-5002",
+   "restdate": "연중무휴",
+   "usetime": "-온천 06:30~19:00  - 온천(11월~2월) 06:30~19:00  - 노천탕(12월~2월) 09:00~17:00 ※ 입장마감 종료 1시간전",
+   "parking": "가능"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "[온천]\n- 대인 12,000원\n- 소인 9,000원\n- 36개월미만 무료\n- 복지할인(70세이상,장애인,유공자) 10,000원\n- 담양지역할인 대인 9,000원\n- 담양지역할인 소인 7,000원 \n- 단체(20인이상) 10,000원\n[야외수영장]\n- 대인 24,000원\n- 소인 21,000원\n※ 자세한 사항은 홈페이지 참조"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z",
+  "nearby": {
+   "food": [
+    {
+     "id": "2833237",
+     "m": 1980
+    },
+    {
+     "id": "2843225",
+     "m": 5207
+    },
+    {
+     "id": "2863323",
+     "m": 5455
+    },
+    {
+     "id": "2758126",
+     "m": 5922
+    },
+    {
+     "id": "2833099",
+     "m": 5924
+    }
+   ],
+   "sight": [
+    {
+     "id": "2760951",
+     "m": 935
+    },
+    {
+     "id": "4114539",
+     "m": 1185
+    },
+    {
+     "id": "126407",
+     "m": 1660
+    },
+    {
+     "id": "4055419",
+     "m": 2200
+    },
+    {
+     "id": "1610474",
+     "m": 3731
+    }
+   ],
+   "stay": [
+    {
+     "id": "137891",
+     "m": 104
+    },
+    {
+     "id": "3006610",
+     "m": 3066
+    },
+    {
+     "id": "3586658",
+     "m": 5235
+    }
+   ]
+  },
+  "nearbyAt": "2026-12-23T07:16:11.719Z"
+ },
+ "128006": {
+  "contentid": "128006",
+  "contenttypeid": "12",
+  "title": "앙성온천지구",
+  "addr1": "충청북도 충주시 앙성면 가곡로",
+  "mapx": "127.7970000854",
+  "mapy": "37.0937332289",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "43",
+  "lDongSignguCd": "130",
+  "modifiedtime": "20261218162100",
+  "zipcode": "27302",
+  "homepage": "충북나드리  https://tour.chungbuk.go.kr",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/37/3061937_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/37/3061937_image3_1.jpg",
+  "cpyrhtDivCd": "Type3",
+  "overview": "양성 온천지구는 충주시 양성면 돈산리와 능암리 일대의 대단위 탄산수 온천타운이다. 지하 700m 이상 깊이에서 용출되는 온천수로 수온이 25~38도 정도로 낮은 편이라 별도의 열탕을 갖추고 있다. 도로변을 따라 7~8개의 온천탕이 있으며 매년 탄산 온천수의 우수성을 널리 알리기 위해 ‘양성 탄산 온천 휴양축제’를 열고 있다. 이 밖에도 충주시에서는 양성 온천지구의 발전을 촉진하고자 공원, 무대 등의 편의시설을 갖추고 각종 문화, 체육 행사를 유치할 수 있는 다목적 기능의 양성 온천광장을 조성했다.",
+  "intro": {
+   "infocenter": "앙성면사무소 043-850-2363",
+   "restdate": "업체별 상이",
+   "usetime": "업체별 상이",
+   "parking": "업체별 상이",
+   "chkbabycarriage": "없음"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "업체별 상이"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음(남/녀 구분)"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2490886": {
+  "contentid": "2490886",
+  "contenttypeid": "12",
+  "title": "석모도 미네랄 온천",
+  "addr1": "인천광역시 강화군 삼산면 삼산남로 865-17",
+  "mapx": "126.3127554655",
+  "mapy": "37.6853760952",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "28",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261125160456",
+  "zipcode": "23007",
+  "homepage": "https://www.ghss.or.kr",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/48/4167648_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/48/4167648_image3_1.jpg",
+  "cpyrhtDivCd": "Type1",
+  "overview": "서해 석모도 바닷가에서 수평선 너머로 지는 노을을 바라보며 온천욕을 즐길 수 있는 곳이 있다. 석모도 미네랄 온천은 강화군이 운영하는 공공 온천으로, 2017년 문을 열었다. 지하 460m 화강암층에서 끌어올린 51℃의 온천수에는 칼슘, 마그네슘, 칼륨, 염화나트륨 등 다양한 미네랄 성분이 녹아 있으며, 소독이나 정화 과정 없이 원수 그대로 사용하는 것이 특징이다. 시설은 실내탕과 바닷가에 맞닿은 여러 개의 노천탕으로 이루어져 있어, 해풍과 햇빛, 바다 내음을 고스란히 느끼며 몸과 마음의 피로를 풀기 좋다. 황토방과 옥상 전망대도 마련되어 있다. 특히 해 질 무렵 노천탕에 몸을 담그고 붉게 물드는 서해 낙조를 감상하는 시간은 이곳에서만 누릴 수 있는 즐거움이다. 노천탕은 온천복이나 수영복을 입고 이용한다. 주변에는 보문사와 민머루해수욕장, 석모도수목원, 석모도자연휴양림 등이 있어 석모도 여행 코스로 함께 둘러보기 좋다.",
+  "intro": {
+   "infocenter": "032-930-7053",
+   "restdate": "매주 화요일 (단, 화요일이 법정공휴일인 경우 개장)",
+   "usetime": "07:00~21:00 (입장 마감 19:00)※ 노천탕 이용 마감 20:00",
+   "parking": "가능 (소형 40대 / 대형 10대)",
+   "chkbabycarriage": "없음"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "[개인]- 대인 9,000원- 소인 (4세~7세) 6,000원[단체 (20인 이상)]- 대인 8,000원[할인]- 경로우대 (65세 이상) / 국가유공자 / 장애인 (본인) / 다자녀 가구 6,000원[강화군민]- 평일 4,000원- 주말·공휴일 6,000원※ 노천탕 이용 시 스파복 대여비 2,000원 별도※ 자세한 사항은 홈페이지 참조"
+   },
+   {
+    "infoname": "주차요금",
+    "infotext": "무료"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2711056": {
+  "contentid": "2711056",
+  "contenttypeid": "12",
+  "title": "동해약천온천실버타운",
+  "addr1": "강원특별자치도 동해시 석두골길 145",
+  "mapx": "129.0669516243",
+  "mapy": "37.5941525751",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "51",
+  "lDongSignguCd": "170",
+  "modifiedtime": "20261218150640",
+  "zipcode": "25701",
+  "homepage": "http://donghaesilver.com/",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/97/3350597_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/97/3350597_image3_1.jpg",
+  "cpyrhtDivCd": "Type3",
+  "overview": "강원도 동해시 북쪽, 망운산 자락 아래 위치한 온천이다. 영동선·KTX 묵호역에서 차로 12분, 영동선 망상역에서는 차로 5분가량 떨어져 있다. 같은 이름의 노인복지시설 안에 자리한 온천은 ㈜동해샘물과 시설이 함께 관리해 깨끗한 수질을 보장한다. ‘동해약천온천’이라고도 불리는 이곳의 온천은 26.5℃의 중탄산나트륨천이다. 나트륨, 칼슘, 마그네슘이 풍부한 온천에는 치유 효과가 좋은 광물질이 다량 함유되어 있다. 온천 종류는 여섯 가지다. 온탕, 열탕, 냉탕은 기본이고, 심층해수탕, 황토탕, 수중 안마탕까지 갖춰 다양한 온천을 넘나들며 몸속에 쌓인 피로를 풀 수 있다. 심층해수탕은 동해의 맑은 바닷물을 끌어왔고, 황토탕은 혈액순환과 피부미용에 도움이 된다. 옥사우나·자수정사우나·소금사우나·황토사우나, 총 4개 사우나는 땀을 쭉 빼 몸속 노폐물을 밖으로 빼낸다. 여름에 개방하는 야외 온천풀장은 온천과 물놀이를 함께 즐길 수 있어 가족 단위 여행객에게 인기가 높다.",
+  "intro": {
+   "infocenter": "033-534-6502",
+   "opendate": "-",
+   "restdate": "설·추석 당일",
+   "expguide": "체험숙박 / 야외 수영장",
+   "expagerange": "전 연령",
+   "usetime": "※ 계절별 이용시간이 상이하므로 전화 문의 요망",
+   "parking": "가능"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "[야외 수영장]\n- 대인 30,000원\n- 소인(36개월~초등학생) 25,000원"
+   },
+   {
+    "infoname": "내국인예약안내",
+    "infotext": "홈페이지 예약"
+   },
+   {
+    "infoname": "시설이용료",
+    "infotext": "※ 이용 프로그램에 따라 상이하므로 홈페이지 참조 또는 전화 문의 요망"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2751603": {
+  "contentid": "2751603",
+  "contenttypeid": "12",
+  "title": "힐사이드온천텔",
+  "addr1": "경기도 화성시 만세구 팔탄면 온천로 428-12",
+  "mapx": "126.8814352494",
+  "mapy": "37.1523169433",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "41",
+  "lDongSignguCd": "591",
+  "modifiedtime": "20261222135145",
+  "zipcode": "18530",
+  "overview": "힐사이드온천텔은 경기도에서 정식 온천으로 허가받은 곳이다. 자연 용출수 온천을 이용할 수 있으며, 이곳에서 사용하는 율암 온천수는 알칼리 성분이 높아 피로 해소 등에 효과가 있다. 패밀리룸은 침대방, 온돌방, 거실로 구성되어 있으며, 특실에는 스파가 설치되어 있다.",
+  "intro": {
+   "infocenter": "031-8059-2797",
+   "restdate": "연중무휴",
+   "usetime": "[일요일~목요일]- 입실 18:00- 퇴실 11:00[금요일~토요일]- 입실 18:00- 퇴실 10:00",
+   "parking": "가능"
+  },
+  "info": [
+   {
+    "infoname": "시설이용료",
+    "infotext": "[일반실]\n- 50,000원~80,000원\n[온돌방]\n- 60,000원~90,000원\n[특실A]\n- 60,000원~100,000원\n[특실B]\n- 70,000원~110,000원\n[패밀리룸]\n- 130,000원~150,000원\n※ 이용요금은 변동될 수 있으므로 자세한 사항은 전화 문의 요망"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2751941": {
+  "contentid": "2751941",
+  "contenttypeid": "12",
+  "title": "신천탕",
+  "addr1": "충청남도 아산시 온천대로 1469",
+  "addr2": "(온천동)",
+  "mapx": "127.0012106430",
+  "mapy": "36.7822731038",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "44",
+  "lDongSignguCd": "200",
+  "modifiedtime": "20261222134036",
+  "zipcode": "31513",
+  "homepage": "https://www.신천탕.com",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/28/2751928_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/28/2751928_image3_1.jpg",
+  "cpyrhtDivCd": "Type3",
+  "overview": "온양온천은 한국에서 가장 오래된 온천이다. 역사서에 따르면 백제와 통일신라 시대를 거치면서 1300년 역사를 간직하고 있다. 이러한 온양에 자리 잡은 신천탕은 1960년에 처음 문을 열었다. 신천탕의 온천수는 온도 44~60℃에 pH 9.0의 알칼리성 단순천이다. 원탕인 신천탕의 온천수는 중탄산나트륨을 포함한 약알칼리수 및  실리카 온천으로 근육 이완, 혈액순환 개선 등 다양한 효능이 있다.",
+  "intro": {
+   "infocenter": "041-545-7777",
+   "restdate": "연중무휴",
+   "usetime": "매일 05:00-18:00",
+   "parking": "가능",
+   "chkbabycarriage": "없음",
+   "chkcreditcard": "가능"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "- 성인 10,000원- 경로 8,000원- 청소년(초·중·고등학생) 5,000원- 어린이(7세 미만) 3,000원\t\t\n※ 이용요금은 변동될 수 있으므로 홈페이지 참조 또는 전화 문의 요망"
+   },
+   {
+    "infoname": "주차요금",
+    "infotext": "무료"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2754739": {
+  "contentid": "2754739",
+  "contenttypeid": "12",
+  "title": "익산온천랜드",
+  "addr1": "전북특별자치도 익산시 석암로 207-1 (석암동)",
+  "mapx": "127.0127845275",
+  "mapy": "35.9405905021",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "52",
+  "lDongSignguCd": "140",
+  "modifiedtime": "20261217170300",
+  "zipcode": "54589",
+  "overview": "용출 온도 32.5도, ph9.53의 알칼리성, 지하 790m에서 용출되는 천연 온천수를 사용하는 익산온천랜드는 천년고도 마한 백제의 향기가 서려 있는 익산에 자리하고 있다. 나트륨, 칼륨, 마그네슘 및 음이온인 중탄산, 염소, 황산 등 인체에 이로운 성분들이 다량 함유된 광천으로 아토피 피부염, 만성 피부병, 당뇨, 신장 결석에 좋다. 수질이 부드럽고 상쾌한 느낌을 주는 온천수는 산성 체질을 알칼리성 체질로 변화시켜 긴장 완화, 피로 해소, 스트레스 해소에 탁월한 효과 있으며, 온천수에 함유된 리튬(Li)은 우울증에도 좋은 것으로 알려져 있다. 또한 몸에 자극이 적고 신경통 류머티즘성 질환, 신경마비, 운동기능 장애, 외상 후유증, 병후 회복. 불면증에 효험이 있다. 입욕 시 체온 1도가 상승하면 몸의 신진대사는 10%씩 항진하므로 건강을 증진하는 데 도움이 된다. 노천탕과 찜질방이 갖추어져 있고 여름에는 물놀이 풀장도 운영한다.",
+  "intro": {
+   "infocenter": "063-831-8889",
+   "restdate": "매월 첫째 주 월요일",
+   "usetime": "06:00~21:00",
+   "parking": "가능"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "[온천욕]\n- 성인 7,000원\n- 소인 (24개월~6세) 6,000원 \n※ 이용요금은 변동될 수 있으므로 홈페이지 참조 또는 전화 문의 요망"
+   },
+   {
+    "infoname": "주차요금",
+    "infotext": "무료"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ },
+ "3075750": {
+  "contentid": "3075750",
+  "contenttypeid": "12",
+  "title": "팔공산심천랜드",
+  "addr1": "대구광역시 동구 서촌로 145 (송정동)",
+  "mapx": "128.6204767212",
+  "mapy": "35.9867420363",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "27",
+  "lDongSignguCd": "140",
+  "modifiedtime": "20261210090633",
+  "zipcode": "41000",
+  "overview": "팔공산 근처에 자리하고 있는 팔공산심천랜드는 2005년 온천으로 지정되었다. 자연 용출 온천은 아니지만 지하 704m에서 퍼 올리는 천연 알칼리 100% 온천수를 사용하여 인체에 이로운 광물질을 다량으로 함유하고 있어 수질이 매우 맑고 부드러운 특징이 있다. 이곳은 천연 알칼리 온천 욕탕과 건식·습식 사우나, 자연 속 새소리와 바람을 느끼며 즐길 수 있는 노천탕, 황토 찜질방을 운영하여 여유로운 휴식을 돕는다. 온천과 연결된 식당에서는 칼국수, 수제비, 부추전, 감자전 등을 맛볼 수 있다.\n주변 관광지로는 팔공산국립공원, 동화사, 파계사, 갓바위, 가산산성 등이 있으며 특히 팔공산국립공원 내 숙박과 식당 등이 다양하여 온천 이용 후 여가도 편안하게 즐길 수 있다.",
+  "intro": {
+   "infocenter": "053-986-8034",
+   "restdate": "연중무휴",
+   "usetime": "06:00~22:00",
+   "parking": "가능"
+  },
+  "info": [
+   {
+    "infoname": "입장료",
+    "infotext": "- 성인 9,000원- 소인 5,000원- 경로 8,000원"
+   },
+   {
+    "infoname": "주차요금",
+    "infotext": "무료"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ },
+ "4288027": {
+  "contentid": "4288027",
+  "contenttypeid": "12",
+  "title": "금샘탕",
+  "addr1": "부산광역시 금정구 금샘로578번길 46 (남산동)",
+  "mapx": "129.0873335730",
+  "mapy": "35.2731240113",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX05",
+  "lclsSystm3": "EX050100",
+  "lDongRegnCd": "26",
+  "lDongSignguCd": "410",
+  "modifiedtime": "20261221213625",
+  "zipcode": "46217",
+  "homepage": "https://www.instagram.com/geumsaemtang",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/04/4275004_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/04/4275004_image3_1.jpg",
+  "cpyrhtDivCd": "Type1",
+  "overview": "부산광역시 금정구 남산동 골목길에 자리한 금샘탕은 동네 주민의 쉼터였던 목욕탕을 젊은 감각과 세심한 운영으로 새롭게 가꾼 여성 전용 목욕탕이다. 입구에는 다 때가 있다는 간판과 목욕합니다 안내 문구가 걸려 있고, 탈의실 중앙에는 원목 평상과 단골손님의 개인 목욕 바구니를 둔 나무 선반이 자리해 정겨운 정취를 전한다. 거울 앞 선반에는 헤어드라이어와 선풍기, 면봉 등 기본 용품이 갖춰져 있다. 내부는 온탕과 냉탕, 원형 탕으로 구성되며, 붉은 벽돌 화로와 통나무 의자를 놓은 황토와 맥반석 찜질 사우나가 있다. 벽면에 걸린 뜨개 주머니 속 편백나무 조각에서는 은은한 향이 퍼진다. 휴게 공간에는 음료 냉장고와 방명록, 스탬프가 놓여 있으며, 게시판을 통해 월별 문화 프로그램과 자체 제작 굿즈도 볼 수 있다.",
+  "intro": {
+   "infocenter": "0507-1449-0916",
+   "restdate": "매주 수요일",
+   "usetime": "05:00~15:00 (입장 마감 14:00)",
+   "parking": "가능"
+  },
+  "info": [
+   {
+    "infoname": "시설이용료",
+    "infotext": "- 일반 8,000원- 중·고등학생 7,000원- 초등학생 6,000원- 유아동 5,000원- 경찰관, 군인, 소방관, 응급구조사 7,000원- 덕후(금샘탕 티셔츠 착용 방문 시) 7,000원- 쿠폰 11장 80,000원- 한 달 130,000원※ 여성 전용 목욕탕"
+   },
+   {
+    "infoname": "화장실",
+    "infotext": "있음"
+   }
+  ],
+  "fetchedAt": "2026-12-23T07:16:11.719Z"
+ }
+};
 
 // 탕 주변 식당·볼거리·숙소 (contentid → 목록 정보 + 일부는 소개 정보)
-export const tourPlaces: Record<string, TourPlace> = {};
+export const tourPlaces: Record<string, TourPlace> = {
+ "126407": {
+  "contentid": "126407",
+  "contenttypeid": "12",
+  "title": "담양 금성산성",
+  "addr1": "전남광주통합특별시 담양군 용면 도림리",
+  "addr2": "산198-1",
+  "mapx": "127.0356196511",
+  "mapy": "35.3778448950",
+  "lclsSystm1": "HS",
+  "lclsSystm2": "HS01",
+  "lclsSystm3": "HS010200",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261022132123"
+ },
+ "126769": {
+  "contentid": "126769",
+  "contenttypeid": "12",
+  "title": "백월산",
+  "addr1": "경상남도 창원시 의창구 북면 마산리",
+  "mapx": "128.6339439428",
+  "mapy": "35.3334220235",
+  "lclsSystm1": "NA",
+  "lclsSystm2": "NA01",
+  "lclsSystm3": "NA010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20261027165653"
+ },
+ "136211": {
+  "contentid": "136211",
+  "contenttypeid": "32",
+  "title": "일성부곡온천콘도＆리조트",
+  "addr1": "경상남도 창녕군 부곡면 온천로 594",
+  "mapx": "128.5878299707",
+  "mapy": "35.4364711843",
+  "lclsSystm1": "VE",
+  "lclsSystm2": "VE05",
+  "lclsSystm3": "VE050200",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "740",
+  "modifiedtime": "20261118155535"
+ },
+ "137891": {
+  "contentid": "137891",
+  "contenttypeid": "32",
+  "title": "담양리조트",
+  "addr1": "전남광주통합특별시 담양군 금성면 금성산성길 202",
+  "mapx": "127.0243654792",
+  "mapy": "35.3655045023",
+  "lclsSystm1": "VE",
+  "lclsSystm2": "VE05",
+  "lclsSystm3": "VE050200",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261124094844"
+ },
+ "816762": {
+  "contentid": "816762",
+  "contenttypeid": "32",
+  "title": "북면황토방온천장",
+  "addr1": "경상남도 창원시 의창구 북면 천주로1170번길 17-10",
+  "mapx": "128.6123077237",
+  "mapy": "35.3539036243",
+  "lclsSystm1": "AC",
+  "lclsSystm2": "AC04",
+  "lclsSystm3": "AC040100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20261111084803"
+ },
+ "819849": {
+  "contentid": "819849",
+  "contenttypeid": "32",
+  "title": "킹모텔",
+  "addr1": "경상북도 문경시 문경읍 온천2길 16-6",
+  "mapx": "128.1099741464",
+  "mapy": "36.7302401051",
+  "lclsSystm1": "AC",
+  "lclsSystm2": "AC04",
+  "lclsSystm3": "AC040100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261026151306"
+ },
+ "1058437": {
+  "contentid": "1058437",
+  "contenttypeid": "39",
+  "title": "문경약돌한우타운",
+  "addr1": "경상북도 문경시 문경읍 문경대로 2426",
+  "mapx": "128.0825161219",
+  "mapy": "36.7420893030",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261015013000"
+ },
+ "1610474": {
+  "contentid": "1610474",
+  "contenttypeid": "12",
+  "title": "구장군폭포",
+  "addr1": "전북특별자치도 순창군 팔덕면 청계리",
+  "mapx": "127.047148",
+  "mapy": "35.393939",
+  "lclsSystm1": "NA",
+  "lclsSystm2": "NA01",
+  "lclsSystm3": "NA010300",
+  "lDongRegnCd": "52",
+  "lDongSignguCd": "770",
+  "modifiedtime": "20260323150643"
+ },
+ "1830280": {
+  "contentid": "1830280",
+  "contenttypeid": "39",
+  "title": "채가네 들깨국수",
+  "addr1": "경상북도 문경시 문경읍 온천8길 32",
+  "addr2": "1층",
+  "mapx": "128.1080776193",
+  "mapy": "36.7281238527",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261111084802",
+  "intro": {
+   "kidsfacility": "0",
+   "firstmenu": "들깨칼국수",
+   "treatmenu": "한방보쌈 / 부추전 등",
+   "packing": "가능",
+   "infocenterfood": "054-571-8881",
+   "parkingfood": "가능",
+   "opentimefood": "- 11:00~20:00- 준비시간 15:00~17:00- 마지막 주문 19:00",
+   "restdatefood": "매주 화요일",
+   "chkcreditcardfood": "가능",
+   "lcnsno": "20120558084"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "1955024": {
+  "contentid": "1955024",
+  "contenttypeid": "12",
+  "title": "문경향교",
+  "addr1": "경상북도 문경시 문경읍 향교길 68",
+  "mapx": "128.1137166579",
+  "mapy": "36.7425038484",
+  "lclsSystm1": "HS",
+  "lclsSystm2": "HS01",
+  "lclsSystm3": "HS010900",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261204114340"
+ },
+ "1985839": {
+  "contentid": "1985839",
+  "contenttypeid": "12",
+  "title": "마금산",
+  "addr1": "경상남도 창원시 의창구 북면 신리길30번길",
+  "addr2": "일대",
+  "mapx": "128.6028502755",
+  "mapy": "35.3539617764",
+  "lclsSystm1": "NA",
+  "lclsSystm2": "NA01",
+  "lclsSystm3": "NA010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20261109175910",
+  "intro": {
+   "infocenter": "푸른도시사업소산림휴양과 055-212-4665",
+   "restdate": "연중무휴",
+   "usetime": "상시 개방",
+   "parking": "가능"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2433787": {
+  "contentid": "2433787",
+  "contenttypeid": "39",
+  "title": "문경약돌한우정육식당(사가네)",
+  "addr1": "경상북도 문경시 문경읍 새재로 359-9",
+  "mapx": "128.1067920741",
+  "mapy": "36.7247390659",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261214173511",
+  "intro": {
+   "kidsfacility": "0",
+   "firstmenu": "소한마리",
+   "treatmenu": "문경약돌한우탕 / 불고기 전골 / 육회 등",
+   "packing": "일부 메뉴 포장 가능",
+   "infocenterfood": "0507-1474-1464",
+   "parkingfood": "가능",
+   "opendatefood": "2015-04-30",
+   "opentimefood": "- 10:30~21:00- 마지막 주문 20:00",
+   "restdatefood": "매주 화요일",
+   "chkcreditcardfood": "모든 카드 사용 가능",
+   "lcnsno": "20040558114"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2554515": {
+  "contentid": "2554515",
+  "contenttypeid": "12",
+  "title": "오미나라",
+  "addr1": "경상북도 문경시 문경읍 새재로 609",
+  "mapx": "128.0913475173",
+  "mapy": "36.7361333331",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX06",
+  "lclsSystm3": "EX060800",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261217110019"
+ },
+ "2609912": {
+  "contentid": "2609912",
+  "contenttypeid": "32",
+  "title": "리앙스펜션",
+  "addr1": "경상북도 문경시 문경읍 주흘로 241-14",
+  "addr2": "리앙스펜션",
+  "mapx": "128.1314949064",
+  "mapy": "36.7371769189",
+  "lclsSystm1": "AC",
+  "lclsSystm2": "AC03",
+  "lclsSystm3": "AC030100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261129223044"
+ },
+ "2717486": {
+  "contentid": "2717486",
+  "contenttypeid": "12",
+  "title": "엘오알오",
+  "addr1": "경상북도 문경시 문경읍 문희로 14",
+  "mapx": "128.1084704662",
+  "mapy": "36.7334293086",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX07",
+  "lclsSystm3": "EX070200",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20250306114018",
+  "intro": {
+   "infocenter": "0507-1345-6627",
+   "restdate": "매주 토요일, 일요일",
+   "usetime": "10:00~18:00",
+   "chkbabycarriage": "없음",
+   "chkcreditcard": "없음"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2720027": {
+  "contentid": "2720027",
+  "contenttypeid": "12",
+  "title": "문경새재 반려동물 힐링센터",
+  "addr1": "경상북도 문경시 문경읍 문경대로 2430",
+  "mapx": "128.08199966598428",
+  "mapy": "36.742190681820695",
+  "lclsSystm1": "VE",
+  "lclsSystm2": "VE03",
+  "lclsSystm3": "VE030500",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20260313131742"
+ },
+ "2758126": {
+  "contentid": "2758126",
+  "contenttypeid": "39",
+  "title": "진우네집국수",
+  "addr1": "전남광주통합특별시 담양군 담양읍 객사3길 32",
+  "mapx": "126.9842694265",
+  "mapy": "35.3241063155",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261217164245"
+ },
+ "2760951": {
+  "contentid": "2760951",
+  "contenttypeid": "12",
+  "title": "담양추억의골목",
+  "addr1": "전남광주통합특별시 담양군 금성면 금성산성길 282-6",
+  "mapx": "127.0195852029",
+  "mapy": "35.3722925017",
+  "lclsSystm1": "VE",
+  "lclsSystm2": "VE04",
+  "lclsSystm3": "VE040100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261218142940"
+ },
+ "2763743": {
+  "contentid": "2763743",
+  "contenttypeid": "12",
+  "title": "북면수변생태공원",
+  "addr1": "경상남도 창원시 의창구 북면 천주로 1553",
+  "mapx": "128.6126000000",
+  "mapy": "35.3765000000",
+  "lclsSystm1": "NA",
+  "lclsSystm2": "NA04",
+  "lclsSystm3": "NA040500",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20261019152330",
+  "intro": {
+   "infocenter": "창원시청 하천과 055-225-4661",
+   "restdate": "연중무휴",
+   "usetime": "상시 개방",
+   "parking": "가능"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2774824": {
+  "contentid": "2774824",
+  "contenttypeid": "12",
+  "title": "학포수변생태공원",
+  "addr1": "경상남도 창녕군 부곡면 학포리 421",
+  "mapx": "128.6396461789",
+  "mapy": "35.3774707870",
+  "lclsSystm1": "NA",
+  "lclsSystm2": "NA04",
+  "lclsSystm3": "NA040500",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "740",
+  "modifiedtime": "20261218154340"
+ },
+ "2783882": {
+  "contentid": "2783882",
+  "contenttypeid": "12",
+  "title": "창원마법의정원",
+  "addr1": "경상남도 창원시 의창구 북면 내곡리 585",
+  "mapx": "128.5825969362",
+  "mapy": "35.3424016589",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX07",
+  "lclsSystm3": "EX070200",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20260806100452"
+ },
+ "2833099": {
+  "contentid": "2833099",
+  "contenttypeid": "39",
+  "title": "대사랑 운수대통밥",
+  "addr1": "전남광주통합특별시 담양군 객사4길 38-11",
+  "addr2": "1층",
+  "mapx": "126.9846841971",
+  "mapy": "35.3238032236",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261201155304"
+ },
+ "2833237": {
+  "contentid": "2833237",
+  "contenttypeid": "39",
+  "title": "제크와돈까스",
+  "addr1": "전남광주통합특별시 담양군 금성면 담순로 208",
+  "mapx": "127.0321513316",
+  "mapy": "35.3484419472",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD02",
+  "lclsSystm3": "FD020200",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261209091417"
+ },
+ "2838705": {
+  "contentid": "2838705",
+  "contenttypeid": "39",
+  "title": "복면닭갈비",
+  "addr1": "경상남도 창원시 의창구 천주로 1069",
+  "mapx": "128.6069843821",
+  "mapy": "35.3464959341",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20250904165457",
+  "intro": {
+   "kidsfacility": "0",
+   "firstmenu": "닭갈비",
+   "treatmenu": "날치알듬뿍볶음밥 / 100%자연산치즈사리 / 최고급우동사리 등",
+   "infocenterfood": "0507-1374-1282",
+   "parkingfood": "가능",
+   "opentimefood": "- 11:00~20:30<br>- 준비시간 14:30~16:40<br>- 마지막 주문 19:30<br>※ 주말에는 준비시간 없이 영업",
+   "restdatefood": "연중무휴",
+   "lcnsno": "19880589092"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2841247": {
+  "contentid": "2841247",
+  "contenttypeid": "39",
+  "title": "대흥식육점",
+  "addr1": "경상북도 문경시 새재로 458-9",
+  "mapx": "128.1078667039",
+  "mapy": "36.7340296345",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261112112924",
+  "intro": {
+   "kidsfacility": "0",
+   "firstmenu": "약돌돼지",
+   "treatmenu": "한우",
+   "infocenterfood": "054-571-1170",
+   "parkingfood": "불가능",
+   "opentimefood": "09:00~20:00",
+   "restdatefood": "연중무휴",
+   "lcnsno": "20030558192"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2841646": {
+  "contentid": "2841646",
+  "contenttypeid": "39",
+  "title": "춘천막국수닭보쌈북면본점",
+  "addr1": "경상남도 창원시 의창구 북면 천주로 605-1",
+  "addr2": "1층",
+  "mapx": "128.6022052388",
+  "mapy": "35.3098221926",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20251219095809",
+  "intro": {
+   "kidsfacility": "0",
+   "firstmenu": "닭보쌈",
+   "treatmenu": "메밀쟁반막국수 / 메밀막국수 / 감자탕 등",
+   "packing": "가능",
+   "infocenterfood": "0507-1372-9221",
+   "parkingfood": "가능",
+   "opentimefood": "- 11:00~20:00<br>- 마지막 주문 19:00<br>※ 재료 소진 시 조기마감",
+   "restdatefood": "매주 화요일",
+   "chkcreditcardfood": "가능",
+   "lcnsno": "20120589355"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "2842194": {
+  "contentid": "2842194",
+  "contenttypeid": "39",
+  "title": "진가네촌국수",
+  "addr1": "경상남도 창원시 의창구 천주로 512",
+  "mapx": "128.6017406914",
+  "mapy": "35.3020734441",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20261130165729"
+ },
+ "2843225": {
+  "contentid": "2843225",
+  "contenttypeid": "39",
+  "title": "명가정",
+  "addr1": "전남광주통합특별시 담양군 깊은실길 16",
+  "addr2": "(학동리 585-4)",
+  "mapx": "127.0037990970",
+  "mapy": "35.3220426498",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261201142827"
+ },
+ "2863323": {
+  "contentid": "2863323",
+  "contenttypeid": "39",
+  "title": "죽녹원갈비",
+  "addr1": "전남광주통합특별시 담양군 죽녹원로 147",
+  "mapx": "126.9881948960",
+  "mapy": "35.3269140251",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20261116165522"
+ },
+ "2900647": {
+  "contentid": "2900647",
+  "contenttypeid": "39",
+  "title": "한국관식당",
+  "addr1": "경상북도 문경시 봉명길 5",
+  "mapx": "128.1137112771",
+  "mapy": "36.7101048446",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20260922190502"
+ },
+ "2901318": {
+  "contentid": "2901318",
+  "contenttypeid": "39",
+  "title": "주남한우",
+  "addr1": "경상남도 창원시 의창구 동읍로457번길 7-1",
+  "mapx": "128.6539773486",
+  "mapy": "35.3062794654",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20260623175148"
+ },
+ "2906527": {
+  "contentid": "2906527",
+  "contenttypeid": "39",
+  "title": "향우본가",
+  "addr1": "경상남도 창원시 의창구 천주로 1115",
+  "mapx": "128.6070472123",
+  "mapy": "35.3500262080",
+  "lclsSystm1": "FD",
+  "lclsSystm2": "FD01",
+  "lclsSystm3": "FD010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "121",
+  "modifiedtime": "20261111084802",
+  "intro": {
+   "kidsfacility": "0",
+   "firstmenu": "한우육회물회",
+   "treatmenu": "직화양념구이솥밥정식 / 생선구이솥밥정식 / 육회비빔밥 등",
+   "infocenterfood": "0507-1303-5256",
+   "parkingfood": "가능",
+   "opentimefood": "11:00~22:00",
+   "restdatefood": "연중무휴",
+   "lcnsno": "20110588015"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "3006610": {
+  "contentid": "3006610",
+  "contenttypeid": "32",
+  "title": "담양 파라다이스 관광농원",
+  "addr1": "전남광주통합특별시 담양군 금성면 담순로 415",
+  "mapx": "127.05349073378085",
+  "mapy": "35.349932750553016",
+  "lclsSystm1": "AC",
+  "lclsSystm2": "AC03",
+  "lclsSystm3": "AC030100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20260630184428"
+ },
+ "3075690": {
+  "contentid": "3075690",
+  "contenttypeid": "32",
+  "title": "크라운호텔",
+  "addr1": "경상남도 창녕군 부곡면 온천로 634-13",
+  "mapx": "128.5914319065",
+  "mapy": "35.4339479442",
+  "lclsSystm1": "AC",
+  "lclsSystm2": "AC01",
+  "lclsSystm3": "AC010100",
+  "lDongRegnCd": "48",
+  "lDongSignguCd": "740",
+  "modifiedtime": "20261127165932"
+ },
+ "3346734": {
+  "contentid": "3346734",
+  "contenttypeid": "12",
+  "title": "봉명산 출렁다리",
+  "addr1": "경상북도 문경시 문경읍 온천강변1길 27",
+  "mapx": "128.110425325067",
+  "mapy": "36.7271802608053",
+  "lclsSystm1": "VE",
+  "lclsSystm2": "VE01",
+  "lclsSystm3": "VE010300",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20260406094239",
+  "intro": {
+   "infocenter": "문경시청 산림녹지과 054-550-6320",
+   "restdate": "연중무휴※ 기상 악화(집중호우, 결빙, 적설, 태풍 등) 시 안전을 위해 이용금지",
+   "usetime": "상시 개방※ 기상 악화(집중호우, 결빙, 적설, 태풍 등) 시 안전을 위해 이용금지",
+   "parking": "가능"
+  },
+  "introAt": "2026-12-23T07:16:11.719Z"
+ },
+ "3586658": {
+  "contentid": "3586658",
+  "contenttypeid": "32",
+  "title": "호텔드몽드",
+  "addr1": "전남광주통합특별시 담양군 담양읍 깊은실길 25",
+  "mapx": "127.00458450453485",
+  "mapy": "35.32152092895242",
+  "lclsSystm1": "AC",
+  "lclsSystm2": "AC04",
+  "lclsSystm3": "AC040100",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20260630212627"
+ },
+ "4055419": {
+  "contentid": "4055419",
+  "contenttypeid": "12",
+  "title": "담양커피농장",
+  "addr1": "전남광주통합특별시 담양군 금성면 석현길 87",
+  "mapx": "127.025660082103",
+  "mapy": "35.3456117856984",
+  "lclsSystm1": "EX",
+  "lclsSystm2": "EX03",
+  "lclsSystm3": "EX030300",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20260630212627"
+ },
+ "4114539": {
+  "contentid": "4114539",
+  "contenttypeid": "12",
+  "title": "국립정원문화원",
+  "addr1": "전남광주통합특별시 담양군 금성면 하성길 33-37",
+  "mapx": "127.0384574200",
+  "mapy": "35.3667815415",
+  "lclsSystm1": "NA",
+  "lclsSystm2": "NA04",
+  "lclsSystm3": "NA040700",
+  "lDongRegnCd": "12",
+  "lDongSignguCd": "710",
+  "modifiedtime": "20260922134013"
+ },
+ "4175880": {
+  "contentid": "4175880",
+  "contenttypeid": "32",
+  "title": "문경 여여헌",
+  "addr1": "경상북도 문경시 문경읍 문경골프장길 63",
+  "mapx": "128.1492614205",
+  "mapy": "36.7320778773",
+  "lclsSystm1": "AC",
+  "lclsSystm2": "AC03",
+  "lclsSystm3": "AC030100",
+  "lDongRegnCd": "47",
+  "lDongSignguCd": "280",
+  "modifiedtime": "20261125170759"
+ }
+};
 
 // 상세까지 확인하고 뺀 곳 (내용이 바뀌기 전에는 다시 조회하지 않는다)
 export const excludedBaths: Record<string, ExcludedBath> = {};

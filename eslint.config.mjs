@@ -12,6 +12,7 @@ const eslintConfig = [
   {
     ignores: [
       "src/data/seed.enriched.ts", // auto-generated tourAPI 동기화 결과
+      "src/data/baths.generated.ts", // auto-generated 온천·찜질방 (sync-baths.mjs)
       "next-env.d.ts", // Next 자동 생성 파일
       "node_modules/**",
       ".next/**",

@@ -90,6 +90,7 @@ npm run test:e2e   # Playwright E2E (11개 시나리오)
 - **로그**: 지역·분류마다 `[seoul] attr: 응답 N건 · 요약 attrCount 이전→이번 · 저장 이전→이번곳` 한 줄.
 - **알림은 조치가 필요할 때만**: 키 오류(만료·미등록·쿼터 초과 등)나 약 3주 연속 전체 실패일 때만 워크플로가 실패해 GitHub 메일이 온다. 일시 네트워크 오류는 경고만 남긴다.
 - **상태 기록**: `src/data/sync-status.json`(마지막 시도 시각·결과·법정동 코드 출처·유지/보충한 지역·좌표 제외 장소). 데이터가 바뀔 때 함께 커밋하고, 커밋이 50일 넘게 없으면 이 파일만 커밋해 예약 워크플로가 60일 비활성 규칙으로 꺼지지 않게 한다.
+- **온천·찜질방**: 같은 워크플로의 다음 단계 `scripts/sync-baths.mjs`가 분류 코드(온천/사우나/스파, 찜질방)와 이름 검색으로 탕을 찾아 상세·주변 장소를 원문 그대로 `src/data/baths.generated.ts`에 저장한다. 하루 한도(1,000건) 안에서 한 번에 최대 650건만 부르고, 남은 곳은 다음 실행이 이어받는다. 한도 초과·429면 바로 멈추고 기존 파일을 유지한다. 뺀 곳과 이유는 `excludedBaths`와 `src/data/baths-status.json`에 남는다. 여는 시간·쉬는 날·요금 해석은 `src/data/tour-parse.ts`가 하고, 애매하면 원문을 보여 준다. 탕만 받으려면 `gh workflow run sync-tourapi.yml -f only_baths=true`.
 - **키 연장**(개발계정 활용기간, 통상 2년): data.go.kr → 마이페이지 → 개발계정 → 활용기간 연장 신청. 키 값이 바뀌었으면 GitHub Secrets(와 등록했다면 Vercel env)의 `TOURAPI_KEY`를 갱신하고, Actions에서 워크플로를 수동 실행해 확인한다.
 
 ## 🔒 보안 상태
@@ -122,7 +123,7 @@ src/
 ├── lib/          # kakao(로컬 검색), tourapi(폴백), rating
 ├── app/          # page + API 라우트 (/api/course, /api/places) · rate-limit은 라우트가 아닌 공용 모듈
 └── components/   # PlannerForm·CourseView·TravelGuides·RegionMapPicker·SaunaMap·CourseSkeleton·ErrorBoundary
-scripts/          # sync-tourapi.mjs(주간 동기화), build-sigungu.mjs(시군구 수집)
+scripts/          # sync-tourapi.mjs(주간 동기화), sync-baths.mjs(온천·찜질방), tourapi-client(공통 호출), build-sigungu.mjs(시군구 수집)
 docs/             # PRD·IA·analysis/*·design/*·deployment·review (SDLC 산출물)
 .github/workflows/# ci(타입/테스트/e2e), sync-tourapi, verify-kakao
 ```

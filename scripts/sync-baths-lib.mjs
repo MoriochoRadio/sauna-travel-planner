@@ -64,6 +64,36 @@ export function detailExclusion(bath) {
   return null;
 }
 
+// ── 코스에 넣을 탕인지 ──
+// 분류로는 탕이지만 코스의 "탕" 한 칸에 넣을 수 없는 곳을 설명·이용시간·요금 글을 읽고 가른다.
+// 넣어도 되면 null, 아니면 이유. 원본 데이터는 그대로 두고 화면과 주변 조회에서만 뺀다
+// (글이 바뀌면 다음 빌드에서 저절로 다시 판단한다).
+const BATH_WORDS = /온천(?!수로|\s*별)|사우나|찜질|목욕|대중탕|해수탕|대욕장/;
+export function bathScope(bath) {
+  const intro = bath.intro ?? {};
+  const overview = plain(bath.overview);
+  const hours = plain(intro.usetime ?? intro.usetimeleports);
+  const closed = plain(intro.restdate ?? intro.restdateleports);
+  const info = (bath.info ?? []).filter((i) => /^(?!주차).*(?:요금|입장료|이용료|관람료)/.test(plain(i.infoname).replace(/\s/g, ""))).map((i) => plain(i.infotext)).join(" ");
+  const facts = `${hours} ${closed} ${info}`;
+
+  // 1. 탕 여러 곳이 모인 동네 — 설명이 스스로 지역·단지라고 하거나, 시간·요금이 "업체마다 다름"
+  if (/(?:업체|업소|점포|온천)\s*(?:별|마다)(?:로)?\s*(?:상이|다름)/.test(facts)
+    || /(?:지구|단지|타운)$/.test(plain(bath.title)) && /온천\s*(?:지역|지구|지대|단지|타운|관광\s*(?:타운|단지)|원?보호지구)/.test(overview)) return "탕 한 곳이 아니라 온천 지역";
+
+  // 2. 물놀이장 — 설명이 스스로 워터파크·물놀이장이라고 하고, 탕의 시간·요금이 따로 없다
+  const waterpark = bath.lclsSystm3 === "VE020200" || /(?:워터파크|물놀이장)(?:이다|입니다|으로,)/.test(overview);
+  if (waterpark && !BATH_WORDS.test(facts)) return "물놀이장 (탕의 시간·요금이 따로 없음)";
+
+  // 3. 묵는 손님만 쓰는 곳 — 이용시간이 입실·퇴실뿐
+  if (/입실/.test(hours) && /퇴실/.test(hours) && !BATH_WORDS.test(hours)) return "객실만 있는 숙소";
+
+  // 4. 언제 여는지도 얼마인지도 적혀 있지 않다 (모두 "홈페이지 참조"뿐)
+  const vague = (t) => !/\d|상시|24시간|무료/.test(t);
+  if (vague(hours) && vague(info) && !/요일|무휴|당일|연휴/.test(closed)) return "여는 시간·쉬는 날·요금이 모두 적혀 있지 않음";
+  return null;
+}
+
 // ── 지역·좌표 ──
 // 주소의 시도 이름 → 앱 지역 id (광주·전남이 통합 이름을 같이 쓰면 시군구로 나눈다). 모르면 null
 export function regionOf(addr) {

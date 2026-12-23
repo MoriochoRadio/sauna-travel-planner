@@ -16,7 +16,7 @@ import {
   DEFAULT_BASE, HumanActionError, NetworkError, LimitError, BudgetError, MAX_CONSECUTIVE_NETWORK_FAILS, createTourApi, itemsOf,
 } from "./tourapi-client.mjs";
 import {
-  BATH_CLASSES, BATH_KEYWORDS, NEARBY, listExclusion, detailExclusion, bathCoordProblem, rotateByRegion, pickNearby,
+  BATH_CLASSES, BATH_KEYWORDS, NEARBY, listExclusion, detailExclusion, bathScope, bathCoordProblem, rotateByRegion, pickNearby,
   rawPlace, rawCommon, rawIntro, rawInfo, renderFile, parseFile,
 } from "./sync-baths-lib.mjs";
 
@@ -218,7 +218,8 @@ const introTargets = (bath) => NEARBY.flatMap((s) => (bath.nearby?.[s.key] ?? []
 
 async function fillNearby() {
   const bathIds = new Set(Object.keys(baths));
-  const all = rotateByRegion(Object.values(baths));
+  // 코스에 넣지 않는 곳(온천 지역·물놀이장 등)은 주변을 찾지 않는다
+  const all = rotateByRegion(Object.values(baths).filter((b) => !bathScope(b)));
   const missing = all.filter((b) => !b.nearbyAt);
   const old = all.filter((b) => b.nearbyAt && daysSince(b.nearbyAt) > REFRESH_NEARBY_DAYS)
     .sort((a, b) => a.nearbyAt.localeCompare(b.nearbyAt)).slice(0, REFRESH_PER_RUN);
@@ -273,8 +274,9 @@ const changed = key({ baths, places, excluded }) !== key(before);
 if (changed) writeFileSync(OUT, renderFile({ generatedAt: nowIso, baths, places, excluded }));
 
 const list = Object.values(baths);
-const pendingNearby = list.filter((b) => !b.nearbyAt).length;
-const pendingIntros = new Set(list.flatMap(introTargets).map((p) => p.contentid)).size;
+const inScope = list.filter((b) => !bathScope(b));
+const pendingNearby = inScope.filter((b) => !b.nearbyAt).length;
+const pendingIntros = new Set(inScope.flatMap(introTargets).map((p) => p.contentid)).size;
 const { calls, byOp } = api.stats();
 const result = human ? "key_error"
   : stop instanceof LimitError ? "limited"
@@ -285,14 +287,14 @@ const status = {
   lastAttemptAt: nowIso, result, stoppedBy: human ?? stop?.message ?? null, changed,
   calls, maxCalls: MAX_CALLS, callsByOp: byOp,
   listCounts,
-  saved: { baths: list.length, withNearby: list.length - pendingNearby, places: Object.keys(places).length, excluded: Object.keys(excluded).length },
+  saved: { baths: list.length, notInCourse: list.length - inScope.length, withNearby: inScope.length - pendingNearby, places: Object.keys(places).length, excluded: Object.keys(excluded).length },
   thisRun: done,
   remaining: { details: pendingDetails, nearby: pendingNearby, intros: pendingIntros },
   dropped, coordSkipped, errors, listExcluded,
 };
 writeFileSync(STATUS_OUT, redact(JSON.stringify(status, null, 2)) + "\n");
 
-const line = `결과: ${result} — 호출 ${calls}/${MAX_CALLS}건, 탕 ${list.length}곳(주변까지 ${list.length - pendingNearby}곳), 주변 장소 ${status.saved.places}곳, ` +
+const line = `결과: ${result} — 호출 ${calls}/${MAX_CALLS}건, 탕 ${list.length}곳(코스에 쓰는 ${inScope.length}곳 중 주변까지 ${inScope.length - pendingNearby}곳), 주변 장소 ${status.saved.places}곳, ` +
   `남은 일: 상세 ${pendingDetails ?? "?"} · 주변 ${pendingNearby} · 여는 시간 ${pendingIntros}, 파일 ${changed ? "갱신" : "그대로"}` +
   (status.stoppedBy ? ` (멈춘 이유: ${status.stoppedBy})` : "");
 console.log(redact(line));

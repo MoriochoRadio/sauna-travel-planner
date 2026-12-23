@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import {
+import { bathScope,
   NEARBY, bathCoordProblem, closureReason, detailExclusion, listExclusion, parseFile, pickNearby, rawCommon, rawInfo, rawIntro, regionOf, renderFile, rotateByRegion,
 } from "../../scripts/sync-baths-lib.mjs";
 
@@ -79,4 +79,30 @@ test("원문 필드를 바꾸지 않고, 저장한 파일을 그대로 다시 �
     places: {}, excluded: { 2: { title: "닫음", reason: "문 닫음" } },
   };
   expect(parseFile(renderFile(data))).toEqual(data);
+});
+
+// 문장은 전부 지어낸 것이다
+describe("bathScope — 코스의 탕 한 칸에 넣을 수 있는 곳인지", () => {
+  const b = (o: Record<string, unknown>) => ({
+    contentid: "1", contenttypeid: "12", title: "가짜온천", lclsSystm3: "EX050100", overview: "대욕장이 있는 온천이다.",
+    intro: { usetime: "06:00~21:00", restdate: "연중무휴" }, info: [{ infoname: "입장료", infotext: "성인 9,000원" }], fetchedAt: "", ...o,
+  }) as unknown as Parameters<typeof bathScope>[0];
+
+  test("탕 한 곳이면 넣는다. 이름에 지구·워터가 들어가도 설명을 보고 정한다", () => {
+    expect(bathScope(b({}))).toBeNull();
+    expect(bathScope(b({ title: "가짜 워터랜드", overview: "온천탕과 물놀이 시설을 함께 갖춘 곳이다.", info: [{ infoname: "입장료", infotext: "온천 대인 9,000원 / 워터 대인 30,000원" }] }))).toBeNull();
+  });
+  test("탕 여러 곳이 모인 지역은 뺀다", () => {
+    expect(bathScope(b({ title: "가짜온천지구", overview: "여러 온천장이 모인 온천 관광단지다." }))).toMatch(/온천 지역/);
+    expect(bathScope(b({ intro: { usetime: "업체별 상이" }, info: [] }))).toMatch(/온천 지역/);
+  });
+  test("탕의 시간·요금이 없는 물놀이장, 객실만 있는 숙소는 뺀다", () => {
+    expect(bathScope(b({ title: "가짜파크", overview: "파도풀이 있는 워터파크이다.", info: [{ infoname: "입장료", infotext: "대인 40,000원" }] }))).toMatch(/물놀이장/);
+    expect(bathScope(b({ intro: { usetime: "입실 15:00 / 퇴실 11:00" } }))).toMatch(/숙소/);
+  });
+  test("여는 시간·쉬는 날·요금이 모두 없으면 빼고, 하나라도 적히면 다시 넣는다", () => {
+    const none = { intro: { usetime: "홈페이지 참조", restdate: "" }, info: [{ infoname: "주차요금", infotext: "2,000원" }] };
+    expect(bathScope(b(none))).toMatch(/적혀 있지 않음/);
+    expect(bathScope(b({ ...none, info: [{ infoname: "입장료", infotext: "성인 9,000원" }] }))).toBeNull();
+  });
 });

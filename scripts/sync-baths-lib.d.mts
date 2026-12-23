@@ -18,6 +18,7 @@ export function plain(s: unknown): string;
 export function listExclusion(item: Raw): string | null;
 export function closureReason(text: string | undefined): string | null;
 export function detailExclusion(bath: Partial<TourBath>): string | null;
+export function bathScope(bath: Partial<TourBath>): string | null;
 export function regionOf(addr: string | undefined): string | null;
 export function bathCoordProblem(item: Raw, anchors: Record<string, Anchor[]> | undefined): string | null;
 export function rotateByRegion<T extends { addr1?: string }>(items: T[]): T[];

@@ -63,31 +63,67 @@ export function loadMarkerCluster(): Promise<void> {
 
 /** OSM 타일 정책: 단일 호스트, 저작권 페이지로 링크한 출처 표기 */
 export function addOsmTiles(L: any, map: any) {
+  // 출처 줄에는 지도 데이터 저작권만 둔다(라이브러리 이름·깃발 접두어는 뺀다)
+  map.attributionControl?.setPrefix(false);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 18,
   }).addTo(map);
 }
 
+export type PinKind = "bath" | "meal" | "sight" | "stay";
+
+/** 핀이 차지하는 터치 상자(px). 보이는 원은 26~30px이지만 누르는 면은 40px로 둔다. */
+export const PIN_BOX = 40;
+
+/** 번호 핀의 class·보이는 지름 — Leaflet과 카카오 지도가 같은 값을 쓴다 */
+export function pinSpec(opts: { kind?: PinKind; selected?: boolean; dim?: boolean; mini?: boolean } = {}) {
+  const d = opts.selected ? 30 : opts.dim ? 12 : opts.mini ? 14 : 26;
+  const box = opts.dim ? 14 : opts.mini && !opts.selected ? 28 : PIN_BOX;
+  const className = [
+    "pin",
+    opts.kind ? `pin--${opts.kind}` : "pin--muted",
+    opts.selected ? "pin--sel" : "",
+    opts.dim ? "pin--dim" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return { className, box, d };
+}
+
 /** 번호 핀. 색은 장소 종류(kind), 선택된 핀은 조금 크게, 다른 날 핀은 작고 흐리게. */
 export function numberedPin(
   L: any,
   label: string,
-  opts: { kind?: "bath" | "meal" | "sight" | "stay"; selected?: boolean; dim?: boolean } = {}
+  opts: { kind?: PinKind; selected?: boolean; dim?: boolean; mini?: boolean } = {},
 ) {
-  const size = opts.dim ? 14 : opts.selected ? 30 : 26;
-  const cls = ["pin", opts.kind ? `pin--${opts.kind}` : "pin--muted", opts.selected ? "pin--sel" : "", opts.dim ? "pin--dim" : ""]
-    .filter(Boolean)
-    .join(" ");
+  const { className, box, d } = pinSpec(opts);
   return L.divIcon({
-    className: cls,
-    html: `<span>${label}</span>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
+    className,
+    html: `<span style="--d:${d}px">${label}</span>`,
+    iconSize: [box, box],
+    iconAnchor: [box / 2, box / 2],
   });
 }
 
-/** 좌표가 없는 장소를 시군구 중심에 "해운대구 일대 · 2, 3"처럼 표시하는 글자 표지 */
+/**
+ * 좌표가 없는 장소 표지의 안쪽 HTML — 시군구 중심에 "① ④ 수영구 일대"처럼 번호 점과 동네 이름을 함께 둔다.
+ * 번호 점의 색은 장소 종류, 점선 테두리는 "정확한 위치가 아니라 동네까지만 안다"는 뜻이다.
+ * items의 label·id와 name은 호출하는 쪽에서 escapeHtml을 거친 값이어야 한다.
+ */
+export function areaHtml(
+  name: string,
+  items: { id: string; label: string; kind?: PinKind; selected?: boolean }[],
+): string {
+  const dots = items
+    .map(
+      (it) =>
+        `<i class="area-no ${it.kind ? `pin--${it.kind}` : "pin--muted"}${it.selected ? " area-no--sel" : ""}" data-id="${it.id}">${it.label}</i>`,
+    )
+    .join("");
+  return `<span class="area">${dots}<b>${name} 일대</b></span>`;
+}
+
 export function areaLabel(L: any, html: string) {
-  return L.divIcon({ className: "area-label", html: `<span>${html}</span>`, iconSize: [0, 0] });
+  return L.divIcon({ className: "area-label", html, iconSize: [0, 0] });
 }

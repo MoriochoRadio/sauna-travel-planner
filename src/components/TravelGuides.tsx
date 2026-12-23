@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { travelGuides } from "@/data/guides";
-import { verifiedPlaces } from "@/data/verified";
-import { CheckIcon, ChevronDownIcon } from "./Icons";
+import { CheckIcon, ChevronDownIcon, ChevronRightIcon } from "./Icons";
 
 /**
- * 여행 가이드 — 코스 생성기와 별개로 "어떻게 쉬어야 하는지"를 문장으로 안내한다.
+ * 여행 가이드 — 코스에는 안 적히는, 가기 전에 알아 두면 좋은 이야기.
  * 읽는 글이라 본문은 16px, 한 줄 40rem 안쪽으로 둔다.
  */
 export function TravelGuides() {
@@ -23,7 +22,7 @@ export function TravelGuides() {
           여행 가이드
         </h2>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-          좋은 온천 여행은 빈틈없는 일정이 아니에요. 회복할 여백이 있는 일정을 만드는 방법을 정리했어요.
+          가기 전에 읽어 두면 좋은 준비 이야기예요.
         </p>
       </div>
 
@@ -31,10 +30,6 @@ export function TravelGuides() {
         {travelGuides.map((guide) => {
           const open = openSlug === guide.slug;
           const panelId = `guide-${guide.slug}`;
-          const places = guide.placeIds
-            .map((id) => verifiedPlaces.find((place) => place.id === id))
-            .filter((place): place is NonNullable<typeof place> => Boolean(place));
-
           return (
             <li key={guide.slug} className="border-b border-line last:border-b-0">
               <h3>
@@ -81,32 +76,16 @@ export function TravelGuides() {
                       </div>
                     ))}
 
-                    {places.length > 0 && (
-                      <div className="border-t border-line pt-4">
-                        <h4 className="text-[14px] font-semibold text-ink">이 가이드가 참고한 장소</h4>
-                        <ul className="mt-1.5 space-y-1.5 text-[15px]">
-                          {places.map((place) => (
-                            <li key={place.id}>
-                              <span className="font-medium">{place.name}</span>
-                              <span className="text-ink-3"> {place.city}</span>
-                              {place.verification && (
-                                <span className="block text-[14px] text-ink-2">
-                                  <a
-                                    href={place.verification.officialUrl ?? place.verification.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="font-medium text-ink underline decoration-line-strong underline-offset-[3px] hover:decoration-ink"
-                                  >
-                                    {place.verification.sourceLabel}
-                                  </a>{" "}
-                                  <span className="tnum text-ink-3">({place.verification.verifiedAt} 기준)</span>
-                                </span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                    <p>
+                      <a
+                        href={guide.course.href}
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-ctl bg-sunken px-4 text-[15px] font-semibold text-ink transition-colors duration-150 hover:bg-line"
+                      >
+                        {guide.course.label}
+                        <ChevronRightIcon className="h-4 w-4 text-ink-3" />
+                      </a>
+                    </p>
+
                   </div>
                 </div>
               )}

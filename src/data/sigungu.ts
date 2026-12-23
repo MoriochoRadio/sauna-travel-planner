@@ -1,4 +1,4 @@
-import { Region } from "./schema";
+import { REGIONS, type Region } from "./constants";
 import { GENERATED_SIGUNGUS, type SigunguGenerated } from "./sigungu.generated";
 
 export interface Sigungu {
@@ -68,7 +68,7 @@ const SIDO_REGION: Record<string, Region> = {
 };
 
 function sidoToRegion(token: string): Region | undefined {
-  if ((Region.options as string[]).includes(token)) return token as Region; // 주소가 없을 때 동기화가 넣는 region id
+  if ((REGIONS as readonly string[]).includes(token)) return token as Region; // 주소가 없을 때 동기화가 넣는 region id
   return SIDO_REGION[token.replace(/(특별자치시|특별자치도|특별시|광역시|도)$/, "")];
 }
 

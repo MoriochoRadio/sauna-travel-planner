@@ -45,4 +45,19 @@ describe("공유 URL", () => {
     expect(decoded.preferences).toEqual(["quiet"]);
     expect(PlannerInputSchema.safeParse(decoded).success).toBe(true);
   });
+
+  it("날짜와 바꾼 칸도 왕복한다", () => {
+    const full = { ...input, date: "2026-12-26", picks: { "1-lunch": "tour-12345", "2-stay": "api-abc12" } };
+    const qs = encodeInputToQuery(full);
+    expect(decodeInputFromQuery(qs)).toEqual(full);
+    expect(qs).toContain("picks=1-lunch%7Etour-12345.2-stay%7Eapi-abc12");
+  });
+
+  it("날짜와 바꾼 칸이 엉뚱하면 그 부분만 버리고 연다", () => {
+    const d = decodeInputFromQuery("region=busan&days=1&date=2026-02-30&picks=9-lunch~x.1-lunch~ok.junk")!;
+    expect(d.date).toBeUndefined();
+    expect(d.picks).toEqual({ "1-lunch": "ok" });
+  });
+
+  it("없는 지역은 열지 않는다", () => expect(decodeInputFromQuery("region=tokyo&days=1")).toBeNull());
 });

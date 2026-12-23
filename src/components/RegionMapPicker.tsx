@@ -145,14 +145,14 @@ export function RegionMapPicker({
       {list.length > 0 && !failed && (
         <div ref={ref} className="absolute inset-0 z-0" role="region" aria-label="세부 지역 선택 지도" />
       )}
-      <p className="absolute left-3 right-3 top-3 z-[500] w-fit max-w-[calc(100%-24px)] rounded-ctl bg-surface px-3.5 py-2.5 text-[13px] leading-snug text-ink-2 shadow-float">
+      <p className="pointer-events-none absolute left-3 right-3 top-3 z-[500] w-fit max-w-[calc(100%-24px)] rounded-ctl bg-surface/95 px-3 py-2 text-[13px] leading-snug text-ink-2 shadow-float">
         {list.length === 0
           ? "이 지역은 시군구를 나눠 고르지 않아요. 지역 전체로 코스를 짭니다."
           : failed
             ? "지도를 불러오지 못했어요. 목록에서 세부 지역을 골라 주세요."
             : mode === "nationwide"
-              ? "전국 지도를 자유롭게 움직여 아무 동네나 클릭하거나, 점을 눌러 세부 지역을 고르세요."
-              : "지도에서 동네를 클릭하거나 점을 눌러 세부 지역을 고르세요."}
+              ? "전국 지도를 자유롭게 움직여 아무 동네나 누르거나, 점을 눌러 세부 지역을 고르세요."
+              : "점이나 동네를 눌러 세부 지역을 골라요."}
       </p>
     </div>
   );

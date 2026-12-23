@@ -58,6 +58,6 @@ export async function GET(req: NextRequest) {
   // 추천지수 계산
   const places = out.map((p) => ({ ...p, rating: computeRating(p) }));
 
-  // 3) 둘 다 없거나 0건 → 빈 배열 (프론트는 curated 사용)
+  // 3) 둘 다 없거나 0건 → 빈 배열 (화면은 저장된 장소 사용)
   return NextResponse.json({ region, sigungu: sigunguId, source, count: places.length, places });
 }

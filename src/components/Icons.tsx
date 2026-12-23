@@ -191,3 +191,69 @@ export function CopyIcon(p: IconProps) {
     </Svg>
   );
 }
+
+export function ArrowDownIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M12 4v15" />
+      <path d="m6 13 6 6 6-6" />
+    </Svg>
+  );
+}
+
+/** 공유 — 상자에서 위로 나가는 화살표 */
+export function ShareIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M12 15V4" />
+      <path d="m8 8 4-4 4 4" />
+      <path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+    </Svg>
+  );
+}
+
+/** 저장 — 책갈피. filled면 저장된 상태 */
+export function BookmarkIcon({ filled, ...p }: IconProps & { filled?: boolean }) {
+  return (
+    <Svg {...p}>
+      <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z" fill={filled ? "currentColor" : "none"} />
+    </Svg>
+  );
+}
+
+/** 목록 */
+export function ListIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />
+    </Svg>
+  );
+}
+
+/** 바꾸기 — 엇갈린 두 화살표 */
+export function SwapIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
+    </Svg>
+  );
+}
+
+/** 닫기 */
+export function CloseIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="m6 6 12 12M18 6 6 18" />
+    </Svg>
+  );
+}
+
+/** 내 위치 */
+export function LocateIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="6" />
+      <path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5" />
+    </Svg>
+  );
+}

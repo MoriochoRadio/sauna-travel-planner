@@ -25,6 +25,17 @@ const LODGING_KW = ["호텔", "리조트", "펜션", "모텔", "게스트하우�
 // 숙소명/카테고리에서 온천·사우나 보유를 추론하는 키워드
 const LODGING_ONSEN_KW = ["온천", "스파", "풀빌라", "워터파크", "족욕", "찜질", "노천"];
 
+/**
+ * "스파"로 찾으면 피부관리실·네일숍·병원까지 섞여 온다. 카테고리가 탕이 아닌 곳은 뺀다.
+ * 카테고리가 없으면 판단하지 않고 남긴다.
+ */
+export function isBathCategory(d: Pick<KakaoPlace, "category_name" | "category_group_code">): boolean {
+  if (d.category_group_code === "HP8" || d.category_group_code === "FD6") return false;
+  const c = d.category_name ?? "";
+  if (/온천|사우나|찜질|목욕/.test(c)) return true;
+  return !/미용|피부|네일|마사지|에스테틱|반려|애견|의료|병원|용품|제조|도매/.test(c);
+}
+
 // 시군구 중심좌표 기반 반경 검색 (사우나/찜질방/온천/스파)
 export async function searchKakaoSauna(
   lat: number,
@@ -78,6 +89,7 @@ async function searchByKeyword(
         for (const d of arr) {
           // 카페(CE7)는 사우나/숙소 아님 → 제외
           if (d.category_group_code === "CE7") continue;
+          if (!isLodging && !isBathCategory(d)) continue;
           // 숙소 모드: 사우나 관련 카테고리는 제외 (중복 방지)
           if (isLodging) {
             const blob = `${d.place_name} ${d.category_name ?? ""}`.toLowerCase();
@@ -104,10 +116,10 @@ export function kakaoToPlace(
   idx: number
 ): Place {
   const blob = `${d.place_name} ${d.category_name ?? ""}`.toLowerCase();
-  const isOnsen = ["온천", "스파", "욕장", "대온천", "찜질방"].some((k) => blob.includes(k.toLowerCase())) ||
-    d.category_group_code === "HP8" || d.category_group_code === "CT1";
-  const isLodging = LODGING_KW.some((k) => blob.includes(k.toLowerCase())) ||
-    d.category_group_code === "AD5" || d.category_group_code === "BD1";
+  const isOnsen = ["온천", "스파", "욕장", "대온천", "찜질방"].some((k) => blob.includes(k.toLowerCase()));
+  // "○○호텔 사우나"는 이름에 호텔이 있어도 탕이다 — 카테고리가 목욕이면 숙소로 보지 않는다
+  const isLodging = !/사우나|찜질|목욕/.test(d.category_name ?? "") &&
+    (LODGING_KW.some((k) => blob.includes(k.toLowerCase())) || d.category_group_code === "AD5");
   const lat = d.y ? Number(d.y) : undefined;
   const lng = d.x ? Number(d.x) : undefined;
   const addr = d.road_address_name || d.address_name || undefined;
@@ -117,7 +129,8 @@ export function kakaoToPlace(
   // 사우나 보유는 명시적 키워드가 있을 때만 (카카오는 별도 필드 미제공)
   const lodgingHasSauna = isLodging && ["사우나", "찜질", "목욕", "한증막"].some((k) => blob.includes(k.toLowerCase()));
   const place: Place = {
-    id: `kk-${regionId}-${sigunguId}-${isLodging ? "l" : "s"}-${idx}`,
+    // 검색 순번은 날마다 달라진다. 공유 주소가 같은 곳을 가리키게 카카오 장소 번호를 쓴다
+    id: `kk-${regionId}-${sigunguId}-${isLodging ? "l" : "s"}-${d.id || idx}`,
     name: d.place_name,
     type,
     region: regionId as Place["region"],
@@ -130,7 +143,7 @@ export function kakaoToPlace(
     address: addr,
     url: d.place_url,
     openHours: undefined,
-    highlights: [addr ? `📍 ${addr}` : "주소 정보 카카오 제공", d.phone ? `☎ ${d.phone}` : "현장 확인 권장"].filter(Boolean),
+    highlights: [addr ? addr : "주소 정보 카카오 제공", d.phone ? d.phone : "현장 확인 권장"].filter(Boolean),
     source: "kakao",
     lat,
     lng,

@@ -10,6 +10,7 @@ export const CourseStopSchema = z.object({
   title: z.string(),                 // 장소명 또는 노드 명칭
   reason: z.string(),                // 추천 이유
   tip: z.string().optional(),        // 이동/준비/수분 팁
+  slot: z.enum(["bath", "lunch", "sight", "dinner", "stay"]).optional(), // 하루의 어느 칸인지 — 한 칸 바꾸기에 쓴다
 });
 export type CourseStop = z.infer<typeof CourseStopSchema>;
 
@@ -29,6 +30,6 @@ export const CourseSchema = z.object({
 });
 export type Course = z.infer<typeof CourseSchema>;
 
-// curated 는 엔진이 주입한다 (응답 외 메타).
-// true = 손수 짠 코스, false = 취향·평점 기반 규칙 생성. 둘 다 정상 경로다.
-export type CourseResult = Course & { curated: boolean };
+// curated: 손수 짠 코스인지. 지금은 모두 거리·취향 규칙으로 만들어 늘 false지만, 응답 모양은 그대로 둔다.
+export const CourseResultSchema = CourseSchema.extend({ curated: z.boolean() });
+export type CourseResult = z.infer<typeof CourseResultSchema>;

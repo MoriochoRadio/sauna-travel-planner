@@ -4,6 +4,8 @@
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 module.exports = {
+  // 터치 화면에서는 hover 스타일이 눌린 뒤에도 남는다 — 마우스가 있을 때만 hover를 적용한다
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",

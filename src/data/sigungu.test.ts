@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { findSigungu, findSigunguById, getSigungus } from "./sigungu";
-import { regions, getRegion } from "./seed";
-import { fallbackCourse } from "../ai/fallback";
+import { fake } from "@/ai/fixture";
+import { createAtlas } from "@/ai/plan";
+import { findSigungu, getSigungus } from "./sigungu";
 
 describe("findSigungu — 시도명까지 맞춰 시군구 id를 찾는다", () => {
   test("같은 이름의 구가 여러 광역시에 있어도 시도를 따른다", () => {
@@ -44,52 +44,16 @@ describe("findSigungu — 시도명까지 맞춰 시군구 id를 찾는다", () 
   });
 });
 
-describe("seed — 장소의 시군구는 그 장소의 지역 안에 있다", () => {
-  test("모든 장소의 sigungu가 같은 시도를 가리킨다 (경주는 경북)", () => {
-    const wrong: string[] = [];
-    for (const r of regions) {
-      const expected = r.id === "gyeongju" ? "gyeongbuk" : r.id;
-      for (const p of r.places) {
-        if (!p.sigungu) continue;
-        const s = findSigunguById(p.sigungu);
-        if (s?.region !== expected) wrong.push(`${p.id} ${p.city} → ${p.sigungu}`);
-      }
-    }
-    expect(wrong).toEqual([]);
-  });
-});
-
-describe("fallbackCourse — 시군구 가중이 다른 광역시 같은 이름 구에 새지 않는다", () => {
-  test("대구에서 구를 고르면 그 구에 있는 맛집이 점심으로 먼저 온다", () => {
-    const region = getRegion("daegu")!;
-    // 매핑 함수와 독립적으로, 주소 텍스트로 "그 구에 있는 맛집"을 판정한다
-    const inGu = (city: string, name: string) => city.startsWith("대구") && city.split(" ").includes(name);
-    const checked: string[] = [];
-    for (const s of getSigungus("daegu")) {
-      if (!region.places.some((p) => p.type === "restaurant" && inGu(p.city, s.name))) continue;
-      const course = fallbackCourse(
-        { region: "daegu", sigungu: s.id, days: 1, preferences: [], onsenFocus: false, includeLodging: false },
-        region
-      );
-      const lunch = region.places.find((p) => p.id === course.days[0].stops.find((x) => x.time === "13:00")?.placeId);
-      expect(lunch && inGu(lunch.city, s.name), `${s.id} 선택 시 점심 ${lunch?.city}`).toBe(true);
-      checked.push(s.id);
-    }
-    expect(checked.length).toBeGreaterThan(1);
-  });
-});
-
-describe("tourAPI 보강 장소 — 정식 시도명 주소도 시군구로 매핑된다", () => {
-  test("주소의 시군구가 목록에 있으면 sigungu가 붙는다 (\"서울특별시 강남구\" → seoul-강남구)", () => {
-    const missing: string[] = [];
-    for (const r of regions) {
-      const scope = r.id === "gyeongju" ? "gyeongbuk" : r.id;
-      const names = new Set(getSigungus(scope).map((s) => s.name));
-      for (const p of r.places.filter((x) => x.source === "tourapi")) {
-        const gu = p.city.split(" ")[1];
-        if (gu && names.has(gu) && !p.sigungu) missing.push(`${p.id} ${p.city}`);
-      }
-    }
-    expect(missing).toEqual([]);
+describe("시군구 가중이 다른 광역시 같은 이름 구에 새지 않는다", () => {
+  test("고른 구에 있는 식당이 조금 멀어도 점심으로 먼저 온다", () => {
+    const names = new Map(getSigungus("daegu").map((s, i) => [s.name, i]));
+    const here = names.get("중구")!;
+    const atlas = createAtlas([
+      fake("spa", "daegu", 0, { id: "bath" }, here),
+      fake("restaurant", "daegu", 0.5, { id: "other", sigungu: "busan-중구" }, here),
+      fake("restaurant", "daegu", 4, { id: "mine" }, here),
+    ]);
+    const course = atlas.plan({ region: "daegu", sigungu: "daegu-중구", days: 1, preferences: [], onsenFocus: false, includeLodging: false });
+    expect(course.days[0].stops[1].placeId).toBe("mine");
   });
 });

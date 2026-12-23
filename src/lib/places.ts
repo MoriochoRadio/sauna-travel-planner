@@ -15,7 +15,7 @@ export function stopKind(place: Pick<Place, "type"> | undefined, title = "", rea
     if (place.type === "lodging") return "stay";
     return "sight";
   }
-  // 장소 데이터 없이 이름만 있는 줄(손수 짠 코스의 "골목 점심", 규칙 기반의 "자유 식사" 등)
+  // 장소 데이터 없이 이름만 있는 줄("자유 식사" 등)
   const text = `${title} ${reason}`;
   if (/식사|점심|저녁|아침|맛집|한 끼/.test(text)) return "meal";
   if (/숙소|호텔|리조트|펜션/.test(text)) return "stay";
@@ -45,16 +45,21 @@ type Locatable = Pick<Place, "name" | "city" | "lat" | "lng">;
 
 export function kakaoMapUrl(p: Locatable): string {
   if (typeof p.lat === "number" && typeof p.lng === "number") {
-    return `https://map.kakao.com/?lat=${p.lat}&lng=${p.lng}&urlLevel=3`;
+    // 이름이 붙은 핀으로 연다. 이름 속 쉼표는 주소 구분자와 헷갈려 뺀다
+    return `https://map.kakao.com/link/map/${encodeURIComponent(p.name.replace(/,/g, " "))},${p.lat},${p.lng}`;
   }
   return `https://map.kakao.com/?q=${encodeURIComponent(p.name + " " + p.city)}`;
 }
 
+/** 네이버 지도는 좌표로 열면 이름 없는 점만 뜬다 — 이름과 동네로 찾는다 */
 export function naverMapUrl(p: Locatable): string {
-  if (typeof p.lat === "number" && typeof p.lng === "number") {
-    return `https://map.naver.com/v5/search/${p.lat},${p.lng}`;
-  }
-  return `https://map.naver.com/v5/search/${encodeURIComponent(p.name + " " + p.city)}`;
+  return `https://map.naver.com/p/search/${encodeURIComponent(`${p.name} ${p.city.split(" ").slice(-1)[0]}`)}`;
+}
+
+/** 카카오맵 길찾기 — 이 장소를 도착지로 */
+export function kakaoRouteUrl(p: Locatable): string | undefined {
+  if (typeof p.lat !== "number" || typeof p.lng !== "number") return undefined;
+  return `https://map.kakao.com/link/to/${encodeURIComponent(p.name.replace(/,/g, " "))},${p.lat},${p.lng}`;
 }
 
 /** 장소 데이터가 없는 줄은 이름으로 검색한다 */
@@ -74,6 +79,6 @@ export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; ln
 
 /** 1km 미만은 m 단위(50m 단위 반올림), 그 이상은 소수 한 자리 km */
 export function formatDistance(km: number): string {
-  if (km < 1) return `${Math.max(50, Math.round((km * 1000) / 50) * 50)}m`;
+  if (km < 0.975) return `${Math.max(50, Math.round((km * 1000) / 50) * 50)}m`;
   return `${km < 10 ? km.toFixed(1) : Math.round(km)}km`;
 }

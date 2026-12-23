@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   }
 
   // LLM 호출을 없애면서 하드 타임아웃과 이중 폴백 분기도 함께 걷어냈다.
-  // 코스는 손수 짠 것 아니면 규칙 기반이며, 둘 다 즉시 계산된다.
+  // 코스는 규칙으로 즉시 계산된다.
   try {
     const course = await generateCourse(parsed.data);
     return NextResponse.json(course);

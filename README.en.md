@@ -139,4 +139,4 @@ Node.js 20 or later is enough (checked with Node 24 on 2026-12-24), and it works
 | [Screen&nbsp;design](docs/design/ui-design.md) · [Deployment&nbsp;guide](docs/deployment.md) | The reference for the current screens, and the Vercel deployment steps (in Korean) |
 | [Planning · design&nbsp;docs](docs/PRD.md) | Written at the first design in Jul 2026, so parts differ from today (`docs/IA.md` · `docs/analysis/` · `docs/design/`, in Korean) |
 
-<sub>Place data · photos: Korea Tourism Organization TourAPI · Map: © OpenStreetMap contributors · Live bath search: Kakao Local · Opening hours and fees can change, so please check before you go</sub>
+<sub>Place data · photos: Korea Tourism Organization TourAPI · Map: © OpenStreetMap contributors · Live bath search: Kakao Local · Opening hours and fees can change, so please check before you go · code under the [MIT License](LICENSE) · [third-party terms](THIRD_PARTY_NOTICES.md)</sub>

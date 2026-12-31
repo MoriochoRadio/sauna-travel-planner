@@ -139,4 +139,4 @@ Node.js 20 이상이면 되고(2026-12-24에 Node 24로 확인), 키 없이도 �
 | [화면&nbsp;설계](docs/design/ui-design.md) · [배포&nbsp;안내](docs/deployment.md) | 지금 화면의 기준, Vercel 배포 순서 |
 | [기획 · 설계&nbsp;문서](docs/PRD.md) | 처음 설계(2026-07) 때 쓴 문서라 지금과 다른 곳이 있음 (`docs/IA.md` · `docs/analysis/` · `docs/design/`) |
 
-<sub>장소 정보 · 사진: 한국관광공사 TourAPI · 지도: © OpenStreetMap 기여자 · 실시간 탕 검색: 카카오 로컬 · 여는 시간과 요금은 바뀔 수 있으니 가기 전에 확인해 주세요</sub>
+<sub>장소 정보 · 사진: 한국관광공사 TourAPI · 지도: © OpenStreetMap 기여자 · 실시간 탕 검색: 카카오 로컬 · 여는 시간과 요금은 바뀔 수 있으니 가기 전에 확인해 주세요 · 코드 [MIT License](LICENSE) · [가져온 자료의 조건](THIRD_PARTY_NOTICES.md)</sub>
